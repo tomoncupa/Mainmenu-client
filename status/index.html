@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-built="919855e4">
+<html lang="en" data-built="eae8547c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="mb-version" content="1.0.134, 2026-12-16">
+<meta name="mb-version" content="1.0.135, 2026-12-19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,24 +16,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
-<script src="../shared/skins.js?v=919855e4"></script>
-<script src="../shared/day.js?v=919855e4"></script>
-<script src="../shared/records.js?v=919855e4"></script>
-<script src="../shared/journal.js?v=919855e4"></script>
-<script src="../shared/todoist.js?v=919855e4"></script>
-<script src="../shared/dose.js?v=919855e4"></script>
-<script src="../shared/grade.js?v=919855e4"></script>
-<script src="../shared/chapter.js?v=919855e4"></script>
-<script src="../shared/flow.js?v=919855e4"></script>
-<script src="../shared/chart.js?v=919855e4"></script>
-<script src="../shared/mobile.js?v=919855e4"></script>
-<script src="../shared/sound.js?v=919855e4"></script>
-<script src="../shared/ui.js?v=919855e4"></script>
-<script src="../shared/io.js?v=919855e4"></script>
-<script src="../shared/nutrients.js?v=919855e4"></script>
-<script src="../shared/icons.js?v=919855e4"></script>
-<script src="../shared/health.js?v=919855e4"></script>
-<script src="../shared/notice.js?v=919855e4"></script>
+<script src="../shared/skins.js?v=eae8547c"></script>
+<script src="../shared/day.js?v=eae8547c"></script>
+<script src="../shared/records.js?v=eae8547c"></script>
+<script src="../shared/journal.js?v=eae8547c"></script>
+<script src="../shared/todoist.js?v=eae8547c"></script>
+<script src="../shared/tasks.js?v=eae8547c"></script>
+<script src="../shared/dose.js?v=eae8547c"></script>
+<script src="../shared/grade.js?v=eae8547c"></script>
+<script src="../shared/chapter.js?v=eae8547c"></script>
+<script src="../shared/flow.js?v=eae8547c"></script>
+<script src="../shared/chart.js?v=eae8547c"></script>
+<script src="../shared/mobile.js?v=eae8547c"></script>
+<script src="../shared/sound.js?v=eae8547c"></script>
+<script src="../shared/ui.js?v=eae8547c"></script>
+<script src="../shared/io.js?v=eae8547c"></script>
+<script src="../shared/nutrients.js?v=eae8547c"></script>
+<script src="../shared/icons.js?v=eae8547c"></script>
+<script src="../shared/health.js?v=eae8547c"></script>
+<script src="../shared/notice.js?v=eae8547c"></script>
 
 <style>
 /* ── the system, decided once ──────────────────────────────────────────
@@ -10114,7 +10115,7 @@ function deskLast() {
     /* Made for him by another app (ARC's practice, WEALTH's bills, the
        morning brief's items), not written by him: opening one of those apps
        must not swap his line out or restart the time. */
-    if (p.src === 'arc' || p.src === 'wealth' || p.src === 'brief') return;
+    if (p.src === 'arc' || p.src === 'wealth' || p.src === 'brief' || Journal.fed(p)) return;
     /* A todo dated for next Tuesday is not the last thing he wrote, it is a
        thing he decided not to think about yet. Tom, 2026-09-17. */
     if (p.kind === 'todo' && p.due && p.due > today) return;
@@ -11517,6 +11518,8 @@ if (DESK) {
    the app on the iPhone, so a task finished or deleted in Todoist leaves
    this list without QUESTS being opened anywhere. */
 if (window.TodoistSync) TodoistSync.start({ app: 'status' });
+/* Daily quests his own data answers, ticked here too, since STATUS is always open. */
+if (window.Tasks) Tasks.start('status');
 </script>
 </body>
 </html>

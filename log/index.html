@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="919855e4">
+<html lang="en" data-built="eae8547c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.36, 2026-12-11">
+<meta name="mb-version" content="1.0.37, 2026-12-19">
 <title>LOG</title>
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0B0E14">
@@ -12,18 +12,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
-<script src="../shared/skins.js?v=919855e4"></script>
-<script src="../shared/day.js?v=919855e4"></script>
-<script src="../shared/records.js?v=919855e4"></script>
-<script src="../shared/journal.js?v=919855e4"></script>
-<script src="../shared/measure.js?v=919855e4"></script>
-<script src="../shared/mobile.js?v=919855e4"></script>
-<script src="../shared/sound.js?v=919855e4"></script>
-<script src="../shared/ui.js?v=919855e4"></script>
-<script src="../shared/chart.js?v=919855e4"></script>
-<script src="../shared/io.js?v=919855e4"></script>
-<script src="../shared/health.js?v=919855e4"></script>
-<script src="../shared/icons.js?v=919855e4"></script>
+<script src="../shared/skins.js?v=eae8547c"></script>
+<script src="../shared/day.js?v=eae8547c"></script>
+<script src="../shared/records.js?v=eae8547c"></script>
+<script src="../shared/journal.js?v=eae8547c"></script>
+<script src="../shared/measure.js?v=eae8547c"></script>
+<script src="../shared/mobile.js?v=eae8547c"></script>
+<script src="../shared/sound.js?v=eae8547c"></script>
+<script src="../shared/ui.js?v=eae8547c"></script>
+<script src="../shared/chart.js?v=eae8547c"></script>
+<script src="../shared/io.js?v=eae8547c"></script>
+<script src="../shared/health.js?v=eae8547c"></script>
+<script src="../shared/icons.js?v=eae8547c"></script>
 
 <style>
 /* Colours and sizes are tokens, never numbers. shared/THEMING.md is the
@@ -961,7 +961,8 @@ function indexJournal() {
     const open = kind === 'todo' && !p.done && !p.cancelled;
     /* `due: ''` is QUESTS's No date: shown nowhere until done, as in STATUS */
     if (open && p.due === '') return;
-    const day = kind === 'todo' && p.done ? (p.doneOn || r.date) : (open && p.due ? p.due : r.date);
+    if (open && Journal.fed(p)) return;
+    const day = kind === 'todo' && p.done ? (p.doneOn || r.date) : (open && p.due ? Journal.dueNow(p, r.date) : r.date);
     if (!day || !DATE_OK.test(day)) return;
     if (kind === 'todo' && p.done && !p.cancelled && String(p.text || '').trim()) {
       if (!doneBy.has(day)) doneBy.set(day, []);

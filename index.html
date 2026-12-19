@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="919855e4">
+<html lang="en" data-built="eae8547c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.152, 2026-12-11">
+<meta name="mb-version" content="1.0.153, 2026-12-19">
 <script>
 /* An app's home button, pressed in one of this page's own frames, opens
    this page inside the frame: a second home screen in a box, loading app
@@ -44,26 +44,27 @@ html.wmode #cardframes, html.wmode #over:empty { display: none; }
 <!-- The shared foundation. The home screen used to carry its own colours, its
      own dialog and its own toast; now it wears the same ones as every app, so
      a theme picked here is the theme everywhere. mobile.js before ui.js. -->
-<script src="shared/skins.js?v=919855e4"></script>
-<script src="shared/boot.js?v=919855e4"></script>
-<script src="shared/day.js?v=919855e4"></script>
-<script src="shared/records.js?v=919855e4"></script>
-<script src="shared/journal.js?v=919855e4"></script>
-<script src="shared/dose.js?v=919855e4"></script>
-<script src="shared/grade.js?v=919855e4"></script>
-<script src="shared/chapter.js?v=919855e4"></script>
-<script src="shared/flow.js?v=919855e4"></script>
-<script src="shared/e1rm.js?v=919855e4"></script>
-<script src="shared/goals.js?v=919855e4"></script>
-<script src="shared/measure.js?v=919855e4"></script>
-<script src="shared/chart.js?v=919855e4"></script>
-<script src="shared/muscles.js?v=919855e4"></script>
-<script src="shared/muscle-key.js?v=919855e4"></script>
-<script src="shared/mobile.js?v=919855e4"></script>
-<script src="shared/sound.js?v=919855e4"></script>
-<script src="shared/ui.js?v=919855e4"></script>
-<script src="shared/io.js?v=919855e4"></script>
-<script src="shared/icons.js?v=919855e4"></script>
+<script src="shared/skins.js?v=eae8547c"></script>
+<script src="shared/boot.js?v=eae8547c"></script>
+<script src="shared/day.js?v=eae8547c"></script>
+<script src="shared/records.js?v=eae8547c"></script>
+<script src="shared/journal.js?v=eae8547c"></script>
+<script src="shared/dose.js?v=eae8547c"></script>
+<script src="shared/grade.js?v=eae8547c"></script>
+<script src="shared/chapter.js?v=eae8547c"></script>
+<script src="shared/flow.js?v=eae8547c"></script>
+<script src="shared/e1rm.js?v=eae8547c"></script>
+<script src="shared/goals.js?v=eae8547c"></script>
+<script src="shared/tasks.js?v=eae8547c"></script>
+<script src="shared/measure.js?v=eae8547c"></script>
+<script src="shared/chart.js?v=eae8547c"></script>
+<script src="shared/muscles.js?v=eae8547c"></script>
+<script src="shared/muscle-key.js?v=eae8547c"></script>
+<script src="shared/mobile.js?v=eae8547c"></script>
+<script src="shared/sound.js?v=eae8547c"></script>
+<script src="shared/ui.js?v=eae8547c"></script>
+<script src="shared/io.js?v=eae8547c"></script>
+<script src="shared/icons.js?v=eae8547c"></script>
 <!-- shared/import.js is fetched when "Bring in an old spreadsheet" is used
      (needImport), not on every open. -->
 <style>
@@ -1810,9 +1811,9 @@ function todoSource(r) {
 }
 
 function openTodos() {
-  const today = LifeOS.day();
+  const today = LifeOS.day(), shelf = Tasks.shelf();
   return noteRows()
-    .filter(r => r.payload.kind === 'todo' && !r.payload.done && !r.payload.cancelled &&
+    .filter(r => r.payload.kind === 'todo' && !r.payload.done && !r.payload.cancelled && !Journal.fed(r.payload) && !shelf[r.key] &&
       !(r.payload.due && r.payload.due > today))
     .sort((a, b) => String(todoFrom(a) || '9999').localeCompare(String(todoFrom(b) || '9999')));
 }
@@ -2317,8 +2318,9 @@ const peso = n => (n < 0 ? '-' : '') + '\u20b1' + Math.round(Math.abs(n)).toLoca
    QUESTS's sortQ (priority, time, when written) for late ones, its sortDay
    (the clock first) for today's. A todo with no `due` is due the day it was
    written; `''` is No date. */
-const dueOfRow = r => r.payload.due === undefined ? r.date : (r.payload.due || null);
-const openTodo = r => r.payload.kind === 'todo' && !r.payload.done && !r.payload.cancelled;
+/* a daily todo is due today, not the day it was last ticked; Claude's for SPEAK are on no list (shared/journal.js) */
+const dueOfRow = r => Journal.dueNow(r.payload, r.date);
+const openTodo = r => r.payload.kind === 'todo' && !r.payload.done && !r.payload.cancelled && !Journal.fed(r.payload);
 const atMins = r => r.payload.at ? +r.payload.at.slice(0, 2) * 60 + +r.payload.at.slice(3, 5) : 9999;
 const nextQ = (a, b) => ((+a.payload.pri || 4) - (+b.payload.pri || 4)) || (atMins(a) - atMins(b)) ||
   ((a.payload.t || 0) - (b.payload.t || 0));
@@ -4469,7 +4471,7 @@ const WIDGETS = {
     parts: [['heads', 'Day headings'], ['src', 'Where it came from']],
     list(cfg) {
       const t = LifeOS.day(), end = LifeOS.shift(t, (cfg && cfg.days) || 7);
-      return noteRows().filter(r => r.payload.kind === 'todo' && !r.payload.done && !r.payload.cancelled &&
+      return noteRows().filter(r => r.payload.kind === 'todo' && !r.payload.done && !r.payload.cancelled && !Journal.fed(r.payload) &&
         r.payload.due && r.payload.due > t && r.payload.due <= end)
         .sort((a, b) => a.payload.due.localeCompare(b.payload.due));
     },
