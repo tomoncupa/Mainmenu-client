@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="eae8547c">
+<html lang="en" data-built="3e232aad">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.9, 2026-10-22">
+<meta name="mb-version" content="1.0.10, 2026-12-19">
 <title>KITCHEN</title>
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0B0E14">
@@ -13,17 +13,17 @@
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
 <!-- The shared foundation. kitchen/CLAUDE.md is this app's brief. -->
-<script src="../shared/skins.js?v=eae8547c"></script>
-<script src="../shared/boot.js?v=eae8547c"></script>
-<script src="../shared/day.js?v=eae8547c"></script>
-<script src="../shared/records.js?v=eae8547c"></script>
-<script src="../shared/mobile.js?v=eae8547c"></script>
-<script src="../shared/sound.js?v=eae8547c"></script>
-<script src="../shared/ui.js?v=eae8547c"></script>
-<script src="../shared/io.js?v=eae8547c"></script>
-<script src="../shared/health.js?v=eae8547c"></script>
-<script src="../shared/icons.js?v=eae8547c"></script>
-<script src="../shared/nutrients.js?v=eae8547c"></script>
+<script src="../shared/skins.js?v=3e232aad"></script>
+<script src="../shared/boot.js?v=3e232aad"></script>
+<script src="../shared/day.js?v=3e232aad"></script>
+<script src="../shared/records.js?v=3e232aad"></script>
+<script src="../shared/mobile.js?v=3e232aad"></script>
+<script src="../shared/sound.js?v=3e232aad"></script>
+<script src="../shared/ui.js?v=3e232aad"></script>
+<script src="../shared/io.js?v=3e232aad"></script>
+<script src="../shared/health.js?v=3e232aad"></script>
+<script src="../shared/icons.js?v=3e232aad"></script>
+<script src="../shared/nutrients.js?v=3e232aad"></script>
 <!-- SCAN: the camera reads a barcode, Open Food Facts fills the label. Beside this file, with zxing/ -->
 <script src="barcode.js"></script>
 <!-- THE FOOD TABLE: USDA figures per 100 g, picked by hand, never automatic. Its data loads on first use -->
@@ -854,8 +854,10 @@ function draw() {
   });
   wideNow = innerWidth >= 1100;
   v.classList.toggle('kx-wide', wideNow);
-  v.innerHTML = '';
-  (TAB === 'plan' ? drawPlan : TAB === 'guide' ? drawGuide : drawShelf)(v);
+  /* every scroll place kept through the redraw (Tom, 2026-12-19: a click
+     must never move where he is); a new tab starts at the top */
+  const paint = () => { v.innerHTML = ''; (TAB === 'plan' ? drawPlan : TAB === 'guide' ? drawGuide : drawShelf)(v); };
+  if (window.Mobile && Mobile.keepScroll) Mobile.keepScroll(v, TAB, paint); else paint();
   v.dataset.drawn = '1';
   LIVE.forEach(fn => fn());
 }
