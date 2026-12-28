@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-built="de60cca3">
+<html lang="en" data-built="a19f3051">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="mb-version" content="1.0.139, 2026-12-29">
+<meta name="mb-version" content="1.0.140, 2026-12-29">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
-<script src="../shared/skins.js?v=de60cca3"></script>
-<script src="../shared/day.js?v=de60cca3"></script>
+<script src="../shared/skins.js?v=a19f3051"></script>
+<script src="../shared/day.js?v=a19f3051"></script>
 <!-- What an open reads: only the types this app shows (records.js, A PAGE'S
      OWN LIST). Another app's rows never slow this one down. A type STATUS or a
      shared file here starts reading goes on this list; _review.html fails
@@ -28,24 +28,24 @@ window.MB_READS = ['setting', 'field', 'ev', 'day', 'food', 'meal', 'spend', 'ac
   'flow', 'fbox', 'farrow', 'fwalk', 'phone', 'pplace', 'papp', 'conflict'];
 window.MB_LATER = ['take', 'plan'];
 </script>
-<script src="../shared/records.js?v=de60cca3"></script>
-<script src="../shared/journal.js?v=de60cca3"></script>
-<script src="../shared/todoist.js?v=de60cca3"></script>
-<script src="../shared/tasks.js?v=de60cca3"></script>
-<script src="../shared/dose.js?v=de60cca3"></script>
-<script src="../shared/grade.js?v=de60cca3"></script>
-<script src="../shared/chapter.js?v=de60cca3"></script>
-<script src="../shared/flow.js?v=de60cca3"></script>
-<script src="../shared/strip.js?v=de60cca3"></script>
-<script src="../shared/chart.js?v=de60cca3"></script>
-<script src="../shared/mobile.js?v=de60cca3"></script>
-<script src="../shared/sound.js?v=de60cca3"></script>
-<script src="../shared/ui.js?v=de60cca3"></script>
-<script src="../shared/io.js?v=de60cca3"></script>
-<script src="../shared/nutrients.js?v=de60cca3"></script>
-<script src="../shared/icons.js?v=de60cca3"></script>
-<script src="../shared/health.js?v=de60cca3"></script>
-<script src="../shared/notice.js?v=de60cca3"></script>
+<script src="../shared/records.js?v=a19f3051"></script>
+<script src="../shared/journal.js?v=a19f3051"></script>
+<script src="../shared/todoist.js?v=a19f3051"></script>
+<script src="../shared/tasks.js?v=a19f3051"></script>
+<script src="../shared/dose.js?v=a19f3051"></script>
+<script src="../shared/grade.js?v=a19f3051"></script>
+<script src="../shared/chapter.js?v=a19f3051"></script>
+<script src="../shared/flow.js?v=a19f3051"></script>
+<script src="../shared/strip.js?v=a19f3051"></script>
+<script src="../shared/chart.js?v=a19f3051"></script>
+<script src="../shared/mobile.js?v=a19f3051"></script>
+<script src="../shared/sound.js?v=a19f3051"></script>
+<script src="../shared/ui.js?v=a19f3051"></script>
+<script src="../shared/io.js?v=a19f3051"></script>
+<script src="../shared/nutrients.js?v=a19f3051"></script>
+<script src="../shared/icons.js?v=a19f3051"></script>
+<script src="../shared/health.js?v=a19f3051"></script>
+<script src="../shared/notice.js?v=a19f3051"></script>
 
 <style>
 /* ── the system, decided once ──────────────────────────────────────────
@@ -5411,7 +5411,8 @@ function drawJournal(m) {
   sum.querySelector('.k').innerHTML = noteSvg('entry');
   sum.querySelector('.k').style.cursor = 'inherit';
   sum.onclick = () => summarySheet(d);
-  wrap.appendChild(sum);
+  /* hidden everywhere since 2026-12-29: `Day.line`, shared/day.js */
+  if (Day.line) wrap.appendChild(sum);
   /* ── and what made the difference, under it ──
      Tom, 2026-12-29: one line a day on why it went the way it did, written
      here on the phone and read side by side in LOG. `why` on the day row. */
@@ -10653,7 +10654,7 @@ function deskMorning() {
      while yesterday has none. The percent is asked while calories are
      counted; blank writes nothing. */
   const y = Day.shift(d, -1), yr = Rec.get('day', y, '') || {};
-  if (!String(yr.note || '').trim()) out.push({ id: 'sum@y', yday: 'sum', date: y, measure: 'text', label: "Yesterday's summary", was: '' });
+  if (Day.line && !String(yr.note || '').trim()) out.push({ id: 'sum@y', yday: 'sum', date: y, measure: 'text', label: "Yesterday's summary", was: '' });
   if (countCal()) out.push({ id: 'trk@y', yday: 'pct', date: y, measure: 'number', unit: '%', label: "Yesterday's food tracked, %", was: dayTracked(y) });
   return out;
 }
@@ -11052,7 +11053,7 @@ function lookDraw() {
   s1.appendChild(wk);
   const said = days.filter(lookSaid);
   if (m.yes && quickField('trained')) s1.appendChild(el('div', 'lkk', said.length
-    ? said.map(d => Day.label(d, { weekday: 'long' })).join(' and ') + (said.length > 1 ? ' come' : ' comes') + ' from your summary. Press a day to change it.'
+    ? said.map(d => Day.label(d, { weekday: 'long' })).join(' and ') + (said.length > 1 ? ' come' : ' comes') + ' from what you wrote that day. Press a day to change it.'
     : 'Press a day you trained but did not log.')).style.marginTop = 'var(--s-2)';
   win.appendChild(s1);
 

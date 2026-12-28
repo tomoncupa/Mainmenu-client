@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="de60cca3">
+<html lang="en" data-built="a19f3051">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.40, 2026-12-29">
+<meta name="mb-version" content="1.0.42, 2026-12-29">
 <title>LOG</title>
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0B0E14">
@@ -12,18 +12,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
-<script src="../shared/skins.js?v=de60cca3"></script>
-<script src="../shared/day.js?v=de60cca3"></script>
-<script src="../shared/records.js?v=de60cca3"></script>
-<script src="../shared/journal.js?v=de60cca3"></script>
-<script src="../shared/measure.js?v=de60cca3"></script>
-<script src="../shared/mobile.js?v=de60cca3"></script>
-<script src="../shared/sound.js?v=de60cca3"></script>
-<script src="../shared/ui.js?v=de60cca3"></script>
-<script src="../shared/chart.js?v=de60cca3"></script>
-<script src="../shared/io.js?v=de60cca3"></script>
-<script src="../shared/health.js?v=de60cca3"></script>
-<script src="../shared/icons.js?v=de60cca3"></script>
+<script src="../shared/skins.js?v=a19f3051"></script>
+<script src="../shared/day.js?v=a19f3051"></script>
+<script src="../shared/records.js?v=a19f3051"></script>
+<script src="../shared/journal.js?v=a19f3051"></script>
+<script src="../shared/muscles.js?v=a19f3051"></script>
+<script src="../shared/measure.js?v=a19f3051"></script>
+<script src="../shared/mobile.js?v=a19f3051"></script>
+<script src="../shared/sound.js?v=a19f3051"></script>
+<script src="../shared/ui.js?v=a19f3051"></script>
+<script src="../shared/chart.js?v=a19f3051"></script>
+<script src="../shared/io.js?v=a19f3051"></script>
+<script src="../shared/health.js?v=a19f3051"></script>
+<script src="../shared/icons.js?v=a19f3051"></script>
 
 <style>
 /* Colours and sizes are tokens, never numbers. shared/THEMING.md is the
@@ -424,7 +425,7 @@ textarea.sum{display:block;resize:none;field-sizing:content;white-space:pre-wrap
    is Day's own drawing and scrolls with the page. */
 .cal.list{display:flex;align-items:flex-start;width:100%}
 .dlist{position:sticky;top:0;left:0;z-index:4;flex:0 0 auto;display:flex;flex-direction:column;
-  width:calc(var(--s-10) * 2.5);height:var(--sh);overflow-y:auto;background:var(--surface-1);box-shadow:var(--rim)}
+  width:calc(var(--s-10) * 2.5);height:var(--sh);overflow-y:auto;overscroll-behavior:contain;background:var(--surface-1);box-shadow:var(--rim)}
 .lday{flex:1 1 auto;min-width:0}
 .lrow{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-3);align-items:baseline;
   width:100%;min-height:var(--tap);padding:var(--s-2) var(--s-4);border:0;border-radius:0;background:none;
@@ -467,9 +468,12 @@ body.split .cal.list:not(.pair) .dlist{width:100%}
    words read at 4.5 to 1 in every theme. */
 .cal.grid{display:flex;align-items:stretch;height:var(--sh);width:100%;cursor:default}
 .gmain{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--bg);container-type:inline-size}
-/* a line's height, the gap under it and its text; a wide calendar reads a step larger */
+/* a line's height, the gap under it and its text; the size that fits is picked by `gridText` */
 .gmain>*{--gh:calc(var(--s-5) - var(--border-width) * 2);--gg:calc(var(--border-width) * 2);--gt:var(--f-1)}
-@container (min-width:1500px){ .gmain>*{--gt:var(--f-2);--gh:var(--s-5)} }
+/* the text grows with the room (`gridText`) */
+.gmain[data-fs="2"]>*{--gt:var(--f-2);--gh:var(--s-5)}
+.gmain[data-fs="3"]>*{--gt:var(--f-3);--gh:calc(var(--s-5) + var(--s-1))}
+.gmain[data-fs="4"]>*{--gt:var(--f-4);--gh:var(--s-6)}
 .gside{flex:0 0 calc(var(--s-10) * 1.75);min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:var(--s-5);
   padding:var(--s-4) var(--s-3) var(--s-5) var(--s-4);box-shadow:inset calc(var(--border-width) * -1) 0 0 var(--border)}
 .gmini .mh{display:flex;align-items:center;gap:var(--s-1);margin-bottom:var(--s-2)}
@@ -516,6 +520,18 @@ body.split .cal.list:not(.pair) .dlist{width:100%}
 .cd.over,.gtc.over{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .cd .cs{flex:0 0 auto;padding-left:var(--s-2);font-size:var(--gt);line-height:var(--gh);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gpad{flex:0 0 auto;height:calc((var(--gh) + var(--gg)) * var(--l) - var(--gg))}
+/* what he trained: an icon and the groups, no bar, so it reads under the lines */
+.ctr{flex:0 0 auto;display:flex;align-items:center;gap:var(--s-1);min-width:0;height:var(--gh);padding:0 var(--s-2);background:none;border:0;border-radius:var(--radius-sm);
+  font:inherit;font-size:var(--gt);line-height:1;color:var(--text-2);text-align:left;cursor:pointer}
+.ctr:hover{background:var(--surface-2)}
+.ctr svg{flex:0 0 auto;color:var(--text-muted)}
+.ctr .t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:var(--lh-tight)}
+.gtr h3{font-family:var(--font-body);font-size:var(--f-5);font-weight:var(--w-body);line-height:var(--lh-tight);color:var(--text-1);overflow-wrap:anywhere}
+.gtr p{margin:var(--s-1) 0 var(--s-3);font-size:var(--f-2);color:var(--text-2)}
+.gtr div{display:flex;gap:var(--s-4);padding:var(--s-1) 0;font-size:var(--f-3);line-height:var(--lh-tight);color:var(--text-1)}
+.gtr div span{flex:1;min-width:0;overflow-wrap:anywhere}
+.gtr small{display:block;font-size:var(--f-2);color:var(--text-muted)}
+.gtr div b{flex:0 0 auto;font-weight:var(--w-body);color:var(--text-2)}
 .gls{flex:0 0 auto;display:flex;flex-direction:column;gap:var(--gg);min-width:0}
 
 /* one line of the journal */
@@ -749,7 +765,7 @@ body.split .cal.list:not(.pair) .dlist{width:100%}
   <div id="levels" class="nopane"></div>
   <button id="filterBtn" class="mb-btn mb-press mb-tap" aria-label="Filters" aria-expanded="false" data-icon="filter"></button>
   <button class="mb-btn go mb-press mb-tap" onclick="addPress()">ADD</button>
-  <button id="spanBtn" class="mb-btn mb-press mb-tap nopane" onclick="spanDialog(null, { from: tlFocus() })" title="Something that ran over several days" hidden>NEW SPAN</button>
+  <button id="spanBtn" class="mb-btn mb-press mb-tap nopane" onclick="spanDialog(null, { from: tlFocus() })" title="Something that ran over several days" hidden>NEW CONTEXT</button>
   <button id="listsBtn" class="mb-btn mb-press mb-tap nopane" onclick="qlToggle(!qlOpen())" aria-expanded="false" title="Quick lists, tied to no day">LISTS</button>
   <span class="quiet" id="state"></span>
   <div class="spacer"></div>
@@ -964,8 +980,8 @@ function xDefs() {
   /* Tom, 2026-10-18: "I want the date and the summary of the day to be
      different columns." The day's line was a box beside the date inside the
      Days column; it is a column of its own now, still `day.note`. */
-  xDefCache = [{ key: 'sum', kind: 'sum', name: 'Summary' }, { key: 'why', kind: 'text', name: 'What made the difference' },
-    { key: 'done', kind: 'text', name: 'What got done today' }]
+  xDefCache = (Day.line ? [{ key: 'sum', kind: 'sum', name: 'Summary' }] : []).concat([{ key: 'why', kind: 'text', name: 'What made the difference' },
+    { key: 'done', kind: 'text', name: 'What got done today' }])
     /* Tom, 2026-09-19: "Give me the option to add columns in LOG". Text
        columns of his own, each day's box a `cell` row like What got done. */
     .concat(myCols().map(c => ({ key: c.k, kind: 'text', name: c.name, mine: true })))
@@ -983,9 +999,9 @@ function xOrder() {
   const all = ['d'].concat(xKeys()), saved = S.get('xorder', null);
   const out = (Array.isArray(saved) ? saved : []).filter(k => all.indexOf(k) > -1);
   /* An order saved before the Summary column existed gets it beside the date, not at the end. */
-  if (out.length && out.indexOf('sum') < 0) out.splice(Math.max(0, out.indexOf('d')) + 1, 0, 'sum');
+  if (Day.line && out.length && out.indexOf('sum') < 0) out.splice(Math.max(0, out.indexOf('d')) + 1, 0, 'sum');
   /* and one saved before the why line gets it beside the summary (2026-12-29) */
-  if (out.length && out.indexOf('why') < 0) out.splice(out.indexOf('sum') + 1, 0, 'why');
+  if (out.length && out.indexOf('why') < 0) out.splice(Math.max(out.indexOf('sum'), out.indexOf('d')) + 1, 0, 'why');
   all.forEach(k => { if (out.indexOf(k) < 0) out.push(k); });
   return out;
 }
@@ -1542,6 +1558,9 @@ const recapOf = (kind, from, to) => (Rec.get('recap', recapRow(kind, from, to), 
    beside the summary, because STATUS writes it from the phone. */
 const cellOf = (d, col) => col === 'why' ? (Rec.get('day', d, '') || {}).why || '' : (Rec.get('cell', d, col) || {}).text || '';
 
+/* the day line, or nothing while it is hidden (`Day.line`, shared/day.js) */
+const noteOf = d => Day.line ? (Rec.get('day', d, '') || {}).note || '' : '';
+
 function dayHTML(p, page) {
   const book = page || isBook(), one = !page && oneMode();
   const ck = p.from + (book ? 'b' : one ? 'o' : '');
@@ -1553,7 +1572,7 @@ function dayHTML(p, page) {
   if (p.from === TODAY) cls.push('today');
   if (p.alt) cls.push('alt');
   const list = byDay.get(p.from) || [];
-  const note = (Rec.get('day', p.from, '') || {}).note || '';
+  const note = noteOf(p.from);
   /* Tom, 2026-10-18: "Put the bullets below." In the notebook the date band
      comes first, then a line per column, then the bullets, so the day's
      cell is drawn in two halves and the bullets go last. */
@@ -1647,11 +1666,16 @@ function pairDays() {
   const a = focus >= TODAY ? Day.shift(TODAY, -1) : focus;
   return [a < FIRST ? FIRST : a, Day.shift(a, 1)];
 }
+/* What a day's row in the list says while the day line is hidden: its events,
+   what got done and its entries, three at most. An open todo is left out. */
+const dayHolds = d => { const r = { event: 0, todo: 1, entry: 2, idea: 3 };
+  return (byDay.get(d) || []).filter(x => x.p && x.p.text && !x.p.cancelled && !(x.kind === 'todo' && !x.p.done))
+    .sort((a, b) => r[a.kind] - r[b.kind]).slice(0, 3).map(x => x.p.text).join(', '); };
 function listRowsHTML() {
   let out = '';
   const ps = LEVELS[level].wk ? weekDays().map(d => T.dayList[ascIdx(d)]) : T.dayList.slice().reverse();
   for (const p of ps) {
-    const note = (Rec.get('day', p.from, '') || {}).note || '';
+    const note = Day.line ? noteOf(p.from) : dayHolds(p.from);
     out += '<button type="button" class="lrow' + (p.from === focus ? ' on' : '') + (p.from === TODAY ? ' today' : '') +
       (p.month ? ' m0' : '') + '" data-d="' + p.from + '" title="' + attr(p.label + (note ? ': ' + note : '')) + '">' +
       '<span class="ln">' + esc(p.label) + '</span>' +
@@ -1659,7 +1683,11 @@ function listRowsHTML() {
   }
   return out;
 }
-/* Keep the chosen row in sight, without moving the list when it already is. */
+/* Keep the chosen row in sight, without moving the list when it already is.
+   Only when another day was chosen: every save or sync draws the list again,
+   and each one threw him back up to the open day (Tom: "list view bounces me
+   out of seeing the last date when I scroll", fixed 2026-12-29). */
+let listShown = '';
 function showListRow() {
   const box = $('dlist');
   if (!box) return;
@@ -1687,7 +1715,8 @@ function listPick(d) {
    can see how many days it lasted. Oldest on the left, today on the right,
    whatever Newest day at the top says: a timeline reads left to right.
 
-   A span is a `period` row, LOG's own: key its id, undated,
+   A context (Tom, 2026-12-29: "rename span to contexts"; a span in the
+   code) is a `period` row, LOG's own: key its id, undated,
    `{name, from, to, slot, t}`. `to` empty is still going, drawn to today.
    `slot` is a chart colour slot, 1 to 5, never a hex. Spans can be made
    for any past stretch: dragged across the band above the line, typed with
@@ -1695,7 +1724,7 @@ function listPick(d) {
    3, 4 and 6 Nov is one run, 3 to 6 Nov). */
 const TL_ZOOMS = [{ id: 'read', name: 'Read' }, { id: 'scan', name: 'Scan' }, { id: 'far', name: 'Far' }];
 const tlZoom = () => { const v = S.get('tlZoom', 'read'); return TL_ZOOMS.some(z => z.id === v) ? v : 'read'; };
-const TL_PARTS = [{ id: 'sum', name: 'Day line' }, { id: 'bul', name: 'Bullets' }, { id: 'spn', name: 'Spans' }];
+const TL_PARTS = (Day.line ? [{ id: 'sum', name: 'Day line' }] : []).concat([{ id: 'bul', name: 'Bullets' }, { id: 'spn', name: 'Contexts' }]);
 const tlParts = () => { const v = S.get('tlParts', null); return Array.isArray(v) ? v : TL_PARTS.map(p => p.id); };
 const tlHidden = () => { const v = S.get('tlHide', null); return Array.isArray(v) ? v : []; };
 const tlFocus = () => focus;
@@ -1734,8 +1763,8 @@ function tlLanes(list, W) {
 function tlSpansHTML() {
   if (tlParts().indexOf('spn') < 0) return { html: '', lanes: 0 };
   const all = periods(), hide = tlHidden(), W = tlW();
-  if (!all.length) return { lanes: 1, html: '<div class="tl-empty">No spans' +
-    '<button type="button" class="mb-btn mb-press mb-tap" data-act="newspan">NEW SPAN</button></div>' };
+  if (!all.length) return { lanes: 1, html: '<div class="tl-empty">No contexts' +
+    '<button type="button" class="mb-btn mb-press mb-tap" data-act="newspan">NEW CONTEXT</button></div>' };
   const list = all.filter(p => hide.indexOf(p.key) < 0 && pEnd(p) >= FIRST && p.from <= TODAY)
     .sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : pDays(b) - pDays(a));
   const lanes = tlLanes(list, W);
@@ -1765,7 +1794,7 @@ function tlFill(force) {
   for (let i = tlA; i < tlB; i++) {
     const d = Day.shift(FIRST, i), m = +d.slice(5, 7);
     const list = bul ? (byDay.get(d) || []) : [];
-    const note = sum ? ((Rec.get('day', d, '') || {}).note || '') : '';
+    const note = sum ? noteOf(d) : '';
     const n = list.length + (note ? 1 : 0);
     const m1 = d.slice(8) === '01' || i === 0;
     const cls = (m1 ? ' m1' : '') + (d === TODAY ? ' today' : '') + (m % 2 ? ' alt' : '');
@@ -1865,7 +1894,7 @@ function findRuns(word) {
     if (!p || p.cancelled || !re.test(String(p.text || ''))) return;
     hit(p.kind === 'todo' && p.done ? (p.doneOn || r.date) : r.date);
   });
-  Rec.all('day', {}).forEach(r => { if (r.payload && re.test(String(r.payload.note || ''))) hit(r.date); });
+  if (Day.line) Rec.all('day', {}).forEach(r => { if (r.payload && re.test(String(r.payload.note || ''))) hit(r.date); });
   const days = [...hits.keys()].sort(), runs = [];
   days.forEach(d => {
     const last = runs[runs.length - 1];
@@ -1895,7 +1924,7 @@ function spanDialog(p, opts) {
     h.close();
   };
   UI.dialog({
-    title: isNew ? 'NEW SPAN' : 'SPAN', width: 520,
+    title: isNew ? 'NEW CONTEXT' : 'CONTEXT', width: 520,
     body: (b, h) => {
       name = UI.field('text', { value: p.name || '', placeholder: 'Sick, shoulder injury, a trip' });
       name.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); save(h); } };
@@ -2039,7 +2068,8 @@ function render(force) {
     dayCol = cal.querySelector('.body .c-d');
     dayEls = [...dayCol.children];
     if (listTop != null) $('dlist').scrollTop = listTop;
-    showListRow();
+    if (listTop == null || listShown !== focus) showListRow();
+    listShown = focus;
     }
   } else if (book) {
     const stream = (desc() ? T.dayList.slice().reverse() : T.dayList).map(p => dayHTML(p)).join('');
@@ -2729,8 +2759,8 @@ function drawBar() {
     const ps = periods().sort((a, b) => a.from < b.from ? 1 : a.from > b.from ? -1 : 0);
     if (ps.length) {
       const g7 = UI.el('div', 'grp');
-      g7.appendChild(UI.el('span', 'k', 'Spans'));
-      ps.forEach(p => g7.appendChild(toggleEl(p.name || 'Span', tlHidden().indexOf(p.key) < 0, on => {
+      g7.appendChild(UI.el('span', 'k', 'Contexts'));
+      ps.forEach(p => g7.appendChild(toggleEl(p.name || 'Context', tlHidden().indexOf(p.key) < 0, on => {
         S.set('tlHide', on ? tlHidden().filter(k => k !== p.key) : tlHidden().concat(p.key));
       }, 'tlsw" style="--c:var(--data-' + (SLOTS.indexOf(+p.slot) > -1 ? +p.slot : 1) + ')')));
       bar.appendChild(g7);
@@ -3241,7 +3271,7 @@ Mobile.hold($('cal'), e => {
     UI.menu(e.clientX, e.clientY, [
       { label: 'Open', fn: () => openBox(td) },
       Day.editable(d) ? { label: 'Add a bullet', fn: () => noteDialog({}, d) } : null,
-      { label: 'Start a span here', fn: () => spanDialog(null, { from: d }) },
+      { label: 'Start a context here', fn: () => spanDialog(null, { from: d }) },
     ].filter(Boolean), { title: Day.label(d, { weekday: 'short', day: 'numeric', month: 'long' }) });
     return;
   }
@@ -3251,14 +3281,14 @@ Mobile.hold($('cal'), e => {
     UI.menu(e.clientX, e.clientY, [
       { label: 'Open', fn: () => d > TODAY || d < FIRST ? calSetMode('day', d) : openBox(cd) },
       { label: 'Add', fn: () => calNew(d, cd.getBoundingClientRect(), m == null ? {} : { at: hmOf(m), m: 60 }) },
-      { label: 'Start a span here', fn: () => spanDialog(null, { from: d }) },
+      { label: 'Start a context here', fn: () => spanDialog(null, { from: d }) },
     ], { title: Day.label(d, { weekday: 'short', day: 'numeric', month: 'long' }) });
     return;
   }
   const box = e.target.closest('.day, .agg .blk');
   if (!box) return;
   const d = box.dataset.from;
-  const items = [{ label: 'Open', fn: () => openBox(box) }, { label: 'Write about it', fn: () => summaryDialog(box) }];
+  const items = [{ label: 'Open', fn: () => openBox(box) }, box.classList.contains('day') && !Day.line ? null : { label: 'Write about it', fn: () => summaryDialog(box) }].filter(Boolean);
   if (box.classList.contains('day') && Day.editable(d)) items.push({ label: 'Add a bullet', fn: () => noteDialog({}, d) });
   const lab = box.querySelector('.lab');
   UI.menu(e.clientX, e.clientY, items, { title: lab ? lab.textContent : Day.label(d) });
@@ -3447,7 +3477,7 @@ const endOf = p => { if (!p.at) return null; const a = mins(p.at); if (p.dur) re
 const kindRank = x => +x.p.pri === 1 ? 0 : { event: 1, todo: 2, entry: 3, idea: 4 }[x.kind];
 const calLines = d => (byDay.get(d) || []).filter(x => x.p && !x.movedAway && (x.p.cal || +x.p.pri === 1))
   .sort((a, b) => (a.p.at ? 1 : 0) - (b.p.at ? 1 : 0) || (a.p.at ? mins(a.p.at) - mins(b.p.at) : (a.p.done ? 1 : 0) - (b.p.done ? 1 : 0) || kindRank(a) - kindRank(b)));
-const dayLine = d => calHide().indexOf('sum') > -1 ? '' : (Rec.get('day', d, '') || {}).note || '';
+const dayLine = d => calHide().indexOf('sum') > -1 ? '' : noteOf(d);
 const whenSays = p => { const e = endOf(p); return p.at ? shortClock(p.at) + (e ? ' – ' + shortClock(hmOf(e)) : '') : ''; };
 
 const chipCls = x => {
@@ -3482,9 +3512,42 @@ const slotOf = p => SLOTS.indexOf(+p.slot) > -1 ? +p.slot : 1;
 const spanBar = (p, css, cls) => '<div class="gsp' + (cls || '') + '" data-p="' + attr(p.key) + '" style="--gf-s:var(--gf-s' + slotOf(p) + ');--gi-s:var(--gi-s' + slotOf(p) + ');' + (css || '') +
   '" title="' + attr((p.name || '') + ', ' + span(p.from, pEnd(p)) + ', ' + pSays(p)) + '"><span class="t">' + esc(p.name || '') + '</span></div>';
 
+/* ── what he trained ──
+   Tom: "I want to see what muscle group I trained in calendar view". TRAIN's
+   working sets by muscle group, one quiet line at the top of the day; a press
+   says the lifts. Sets are kept out of the open (records.js), so they are
+   asked for the first time this view is drawn, and the days fill in after. */
+let trainMap = null, trainAsked = false;
+function trainedDay(d) {
+  if (!window.Muscles || !Muscles.trained || calHide().indexOf('trn') > -1) return null;
+  if (!Rec.loaded('set')) {
+    if (!trainAsked) { trainAsked = true; Rec.need('set').then(() => { trainMap = null; if (isGrid()) soon(); }); }
+    return null;
+  }
+  if (!trainMap) trainMap = Muscles.trained(Rec);
+  return trainMap[d] || null;
+}
+const setsWord = n => n + (n === 1 ? ' set' : ' sets');
+function trainHTML(d) {
+  const t = trainedDay(d);
+  if (!t) return '';
+  return '<button type="button" class="ctr" title="' + attr('Trained: ' + t.groups.map(g => g.name + ' ' + setsWord(g.n)).join(', ')) + '">' +
+    Icons.svg('train', { size: 14 }) + '<span class="t">' + esc(t.parts.map(g => g.name).join(', ')) + '</span></button>';
+}
+function trainShow(d, r) {
+  const t = trainedDay(d);
+  if (!t) return;
+  calPop(r, 'show', (b, close) => {
+    const h = UI.el('div', 'gpt');
+    h.appendChild(popBtn('close', 'Close', close));
+    b.appendChild(h);
+    b.appendChild(UI.el('div', 'gtr', '<h3>' + esc(t.parts.map(g => g.name).join(', ')) + '</h3><p>' + esc(longDay(d)) + '</p>' +
+      t.lifts.map(l => '<div><span>' + esc(l.name) + '<small>' + esc(l.group) + '</small></span><b>' + setsWord(l.n) + '</b></div>').join('')));
+  });
+}
 const longDay = d => Day.label(d, { weekday: 'long', day: 'numeric', month: 'long' });
 const pad = n => n ? '<div class="gpad" style="--l:' + n + '"></div>' : '';
-const cellInner = (d, lanes, list) => pad(lanes) + (dayLine(d) ? '<div class="cs" title="' + attr(dayLine(d)) + '">' + esc(dayLine(d)) + '</div>' : '') +
+const cellInner = (d, lanes, list) => pad(lanes) + trainHTML(d) + (dayLine(d) ? '<div class="cs" title="' + attr(dayLine(d)) + '">' + esc(dayLine(d)) + '</div>' : '') +
   '<div class="gls">' + (calDraft && calDraft.d === d && (!calDraft.at || calMode() === 'month') ? draftHTML() : '') + list.map(chipHTML).join('') + '</div>';
 
 function monthHTML() {
@@ -3562,12 +3625,32 @@ function sideHTML() {
   const hid = calHide(), plain = '--c:var(--text-2);--i:var(--bg)';
   return '<aside class="gside mb-scroll" id="gside" aria-label="Calendar panel">' + miniHTML() +
     '<div class="gchk">' + ['event', 'todo', 'entry', 'idea'].map(k => chk(k, NOTE_KINDS.find(x => x.id === k).plural, shown().indexOf(k) > -1, 'k-' + k)).join('') +
-    chk('spn', 'Spans', hid.indexOf('spn') < 0, '', plain) + chk('sum', 'Day line', hid.indexOf('sum') < 0, '', plain) + '</div>' +
+    chk('trn', 'Trained', hid.indexOf('trn') < 0, '', plain) + chk('spn', 'Contexts', hid.indexOf('spn') < 0, '', plain) + (Day.line ? chk('sum', 'Day line', hid.indexOf('sum') < 0, '', plain) : '') + '</div>' +
     '<div class="gchk">' + chk('mon', 'Week starts Monday', calFrom() === 'mon', '', plain) + '</div></aside>';
 }
 function gridHTML() {
   calInks();
   return (sideFits() && S.get('calSide', true) ? sideHTML() : '') + '<div class="gmain" style="--dn:' + (calMode() === 'day' ? 1 : 7) + '">' + (calMode() === 'month' ? monthHTML() : hoursHTML()) + '</div>';
+}
+/* The largest of four text sizes the days have room for. Tom: "give it dynamic
+   font adjustment". A column's width says how far it may go; it then comes
+   down until no day hides a line and no name is cut that the smallest size
+   would have shown whole. A quiet month reads large, a full one small. */
+function gridText() {
+  const m = $('cal').querySelector('.gmain');
+  if (!m) return;
+  const month = calMode() === 'month', w = m.clientWidth / (calMode() === 'day' ? 1 : 7), top = w < 130 ? 1 : w < 190 ? 2 : w < 260 ? 3 : 4, low = m.clientWidth >= 1500 ? 2 : 1;
+  const cost = fs => {
+    m.dataset.fs = fs;
+    let over = 0, cut = 0;
+    if (month) m.querySelectorAll('.cd').forEach(c => { over += Math.max(0, c.scrollHeight - c.clientHeight); });
+    m.querySelectorAll('.t').forEach(t => { if (t.scrollWidth > t.clientWidth) cut++; });
+    return [over, cut];
+  };
+  if (top <= low) { m.dataset.fs = Math.min(top, low); return; }
+  const base = cost(low);
+  for (let fs = top; fs > low; fs--) { const c = cost(fs); if (c[0] <= base[0] && c[1] <= base[1]) return; }
+  m.dataset.fs = low;
 }
 /* Each day shows the lines that fit and counts the rest, everything measured
    before anything is changed. The hours keep where he scrolled to; the first
@@ -3578,6 +3661,7 @@ function gridFit() {
   if (!!cal.querySelector('.gside') !== (sideFits() && !!S.get('calSide', true))) { render(true); }
   cal.querySelectorAll('.gmo').forEach(e => e.remove());
   cal.querySelectorAll('.gls .gc[hidden]').forEach(e => { e.hidden = false; e.style.display = ''; });
+  gridText();
   const rows = [...cal.querySelectorAll('.cd')].map(c => {
     const ls = c.querySelector('.gls'), k = ls.children;
     if (!k.length) return null;
@@ -3832,6 +3916,7 @@ function gridClick(e) {
   }
   if (!cell) return;
   const d = cell.dataset.from;
+  if (t.closest('.ctr')) { trainShow(d, t.closest('.ctr').getBoundingClientRect()); return; }
   if (t.closest('.gmo')) { calDayList(d, cell.getBoundingClientRect()); return; }
   /* LOG's own Day view ends at today, so a day to come opens here */
   if (t.closest('.cn')) { if (d > TODAY || d < FIRST) calSetMode('day', d); else openBox(cell); return; }
@@ -4305,8 +4390,9 @@ document.addEventListener('visibilitychange', dayTurned);
 /* Only a write LOG draws from redraws it: a tick in BLOCK or a device row
    from live sync used to redraw every day. An empty list is a re-read of
    the whole store, so it still redraws. */
-const DRAWS = /^(note|day|ev|meal|spend|cell|recap|field|session|set|period)$/;
+const DRAWS = /^(note|day|ev|meal|spend|cell|recap|field|session|set|period|exercise|excat|ftag)$/;
 Rec.on(list => {
+  if (!Array.isArray(list) || !list.length || list.some(r => r && /^(set|exercise|excat|ftag)$/.test(r.type || ''))) trainMap = null;
   if (!Array.isArray(list) || !list.length || list.some(r => r && (r.type === 'qlist' || r.type === 'qitem' || (r.type === 'setting' && /^log\.list/.test(r.key || ''))))) qlDraw();
   if (Array.isArray(list) && list.length &&
       !list.some(r => r && (DRAWS.test(r.type) || (r.type === 'setting' && /^log\./.test(r.key || ''))))) return;
