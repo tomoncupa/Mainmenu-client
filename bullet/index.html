@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-built="dd2e6b56">
+<html lang="en" data-built="84bd6a00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="mb-version" content="1.0.3, 2026-10-18">
+<meta name="mb-version" content="1.0.4, 2026-12-29">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,15 +21,15 @@
      home screen from the browser. Everything a line IS comes from
      shared/journal.js, the same engine STATUS, LOG and QUESTS write with, and
      what it asks for (times, mood) follows STATUS's Settings, BULLETS. -->
-<script src="../shared/skins.js?v=dd2e6b56"></script>
-<script src="../shared/day.js?v=dd2e6b56"></script>
-<script src="../shared/records.js?v=dd2e6b56"></script>
-<script src="../shared/journal.js?v=dd2e6b56"></script>
-<script src="../shared/mobile.js?v=dd2e6b56"></script>
-<script src="../shared/sound.js?v=dd2e6b56"></script>
-<script src="../shared/ui.js?v=dd2e6b56"></script>
-<script src="../shared/io.js?v=dd2e6b56"></script>
-<script src="../shared/icons.js?v=dd2e6b56"></script>
+<script src="../shared/skins.js?v=84bd6a00"></script>
+<script src="../shared/day.js?v=84bd6a00"></script>
+<script src="../shared/records.js?v=84bd6a00"></script>
+<script src="../shared/journal.js?v=84bd6a00"></script>
+<script src="../shared/mobile.js?v=84bd6a00"></script>
+<script src="../shared/sound.js?v=84bd6a00"></script>
+<script src="../shared/ui.js?v=84bd6a00"></script>
+<script src="../shared/io.js?v=84bd6a00"></script>
+<script src="../shared/icons.js?v=84bd6a00"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -130,7 +130,7 @@ function build() {
   }));
   ta = document.createElement('textarea');
   ta.rows = 2;
-  ta.placeholder = 'Write a bullet';
+  ta.placeholder = 'Bullet';
   ta.setAttribute('autocapitalize', 'sentences');
   ta.setAttribute('enterkeyhint', 'done');
   /* Enter saves, Shift+Enter is a new line: one line per bullet is the habit
@@ -239,7 +239,7 @@ function paintExtras() {
     if (Journal.feelOn()) {
       const fw = el('div', 'feel');
       const fi = document.createElement('input');
-      fi.type = 'text'; fi.className = 'mb-input'; fi.placeholder = 'In a word, optional';
+      fi.type = 'text'; fi.className = 'mb-input'; fi.placeholder = 'Feeling';
       fi.setAttribute('aria-label', 'How it felt');
       fi.value = feelVal;
       const chips = el('div', 'mb-chips');

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="dd2e6b56">
+<html lang="en" data-built="84bd6a00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.48, 2026-12-29">
+<meta name="mb-version" content="1.0.49, 2026-12-29">
 <title>BLOCK — routine scheduler</title>
 <link rel="icon" href="icon-192.png">
 <!-- No font link. skins.js fetches the face the chosen theme asks for and
@@ -1027,11 +1027,11 @@ footer .sp{flex:1}
 <!-- The touch layer. One line, and this app gets safe areas, real tap
      targets, no zoom-on-focus, contained overscroll, keyboard handling
      and the back gesture closing what is open. -->
-<script src="../shared/skins.js?v=dd2e6b56"></script>
-<script src="../shared/icons.js?v=dd2e6b56"></script>
-<script src="../shared/mobile.js?v=dd2e6b56"></script>
-<script src="../shared/sound.js?v=dd2e6b56"></script>
-<script src="../shared/ui.js?v=dd2e6b56"></script>
+<script src="../shared/skins.js?v=84bd6a00"></script>
+<script src="../shared/icons.js?v=84bd6a00"></script>
+<script src="../shared/mobile.js?v=84bd6a00"></script>
+<script src="../shared/sound.js?v=84bd6a00"></script>
+<script src="../shared/ui.js?v=84bd6a00"></script>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 </head>
 <body>
@@ -1133,7 +1133,7 @@ footer .sp{flex:1}
 <div id="toast"></div>
 <div id="tip"></div>
 
-<script src="../shared/day.js?v=dd2e6b56"></script>
+<script src="../shared/day.js?v=84bd6a00"></script>
 <script>
 /* Per app, not per suite: BLOCK can wear Block while STATUS wears Ice.
 
@@ -1153,14 +1153,14 @@ Skins.load('../shared/skins.json').then(() => {
    different paths rather than a different colour. */
 if (window.Icons) Icons.paint();
 </script>
-<script src="../shared/records.js?v=dd2e6b56"></script>
-<script src="../shared/io.js?v=dd2e6b56"></script>
-<script src="../shared/chapter.js?v=dd2e6b56"></script>
-<script src="../shared/journal.js?v=dd2e6b56"></script>
-<script src="../shared/grade.js?v=dd2e6b56"></script>
-<script src="../shared/flow.js?v=dd2e6b56"></script>
-<script src="../shared/goals.js?v=dd2e6b56"></script>
-<script src="../shared/tasks.js?v=dd2e6b56"></script>
+<script src="../shared/records.js?v=84bd6a00"></script>
+<script src="../shared/io.js?v=84bd6a00"></script>
+<script src="../shared/chapter.js?v=84bd6a00"></script>
+<script src="../shared/journal.js?v=84bd6a00"></script>
+<script src="../shared/grade.js?v=84bd6a00"></script>
+<script src="../shared/flow.js?v=84bd6a00"></script>
+<script src="../shared/goals.js?v=84bd6a00"></script>
+<script src="../shared/tasks.js?v=84bd6a00"></script>
 <script>
 /* ══════════════════════════ LIFEOS KERNEL v2 ══════════════════════════
    Identical in every app that shares data — edit the copy in index.html and
@@ -5623,7 +5623,7 @@ function rhAddBar(kind) {
   const f = el('div', 'rhadd');
   const name = document.createElement('input');
   name.type = 'text'; name.className = 'rhname'; name.autocomplete = 'off';
-  name.placeholder = kind === 'every' ? 'Deload week, monthly review, haircut…' : 'Gym, read, stretch…';
+  name.placeholder = 'Name'; name.setAttribute('aria-label', 'Name');
   f.appendChild(name);
   const num = (v, min, max) => { const i = document.createElement('input'); i.type = 'number'; i.min = min; if (max) i.max = max; i.value = v; i.className = 'rhnum'; return i; };
   let n, unit, from, times, per;
@@ -6402,7 +6402,7 @@ function fRailArrow(side, f, a, bs) {
   const s = el('div', 'fsec');
   s.appendChild(el('h4', '', 'Arrow'));
   s.appendChild(el('div', 'fline', esc(A ? A.name : '') + ' to ' + esc(B ? B.name : '')));
-  const lb = document.createElement('input'); lb.name = 'flabel'; lb.value = a.label || ''; lb.placeholder = 'When: Follow, Insomnia, All to-do\'s done';
+  const lb = document.createElement('input'); lb.name = 'flabel'; lb.value = a.label || ''; lb.placeholder = 'When'; lb.setAttribute('aria-label', 'When this way is taken');
   lb.onchange = () => { Flow.patchArrow(f.id, a.id, { label: lb.value.trim() }); renderFlow(); };
   lb.onkeydown = e => { if (e.key === 'Enter') lb.blur(); };
   s.appendChild(lb);

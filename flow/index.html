@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-built="dd2e6b56">
+<html lang="en" data-built="84bd6a00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="mb-version" content="1.0.3, 2026-11-24">
+<meta name="mb-version" content="1.0.4, 2026-12-29">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,17 +20,17 @@
      for the day and bullets as well." The card is shared/flow.js's
      Flow.card, the same one the home screen's FLOW card draws; the flow
      itself is drawn and edited in BLOCK's Flow tab on the PC. -->
-<script src="../shared/skins.js?v=dd2e6b56"></script>
-<script src="../shared/boot.js?v=dd2e6b56"></script>
-<script src="../shared/day.js?v=dd2e6b56"></script>
-<script src="../shared/records.js?v=dd2e6b56"></script>
-<script src="../shared/journal.js?v=dd2e6b56"></script>
-<script src="../shared/flow.js?v=dd2e6b56"></script>
-<script src="../shared/mobile.js?v=dd2e6b56"></script>
-<script src="../shared/sound.js?v=dd2e6b56"></script>
-<script src="../shared/ui.js?v=dd2e6b56"></script>
-<script src="../shared/io.js?v=dd2e6b56"></script>
-<script src="../shared/icons.js?v=dd2e6b56"></script>
+<script src="../shared/skins.js?v=84bd6a00"></script>
+<script src="../shared/boot.js?v=84bd6a00"></script>
+<script src="../shared/day.js?v=84bd6a00"></script>
+<script src="../shared/records.js?v=84bd6a00"></script>
+<script src="../shared/journal.js?v=84bd6a00"></script>
+<script src="../shared/flow.js?v=84bd6a00"></script>
+<script src="../shared/mobile.js?v=84bd6a00"></script>
+<script src="../shared/sound.js?v=84bd6a00"></script>
+<script src="../shared/ui.js?v=84bd6a00"></script>
+<script src="../shared/io.js?v=84bd6a00"></script>
+<script src="../shared/icons.js?v=84bd6a00"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -131,7 +131,7 @@ function build() {
   h2.appendChild(el('h2', null, 'NOTES FOR TODAY'));
   c2.appendChild(h2);
   noteTa = document.createElement('textarea');
-  noteTa.rows = 4; noteTa.placeholder = 'How today is going';
+  noteTa.rows = 4; noteTa.placeholder = 'Notes';
   noteTa.setAttribute('autocapitalize', 'sentences');
   noteTa.setAttribute('aria-label', 'Notes for today');
   noteTa.oninput = () => { clearTimeout(noteT); noteT = setTimeout(saveNote, 600); };
@@ -149,7 +149,7 @@ function build() {
      act like a custom option"): what he typed is where he is now, off the
      flow, and the ways back are drawn under it */
   ta = document.createElement('input');
-  ta.type = 'text'; ta.className = 'mb-input'; ta.placeholder = 'Something else? Type it';
+  ta.type = 'text'; ta.className = 'mb-input'; ta.placeholder = 'Something else'; ta.setAttribute('aria-label', 'Something else');
   ta.setAttribute('autocapitalize', 'sentences');
   ta.setAttribute('enterkeyhint', 'done');
   ta.setAttribute('aria-label', 'Something else');
