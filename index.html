@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="6a99a11d">
+<html lang="en" data-built="8a1b160b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.165, 2026-12-29">
+<meta name="mb-version" content="1.0.166, 2026-12-29">
 <script>
 /* An app's home button, pressed in one of this page's own frames, opens
    this page inside the frame: a second home screen in a box, loading app
@@ -44,27 +44,27 @@ html.wmode #cardframes, html.wmode #over:empty { display: none; }
 <!-- The shared foundation. The home screen used to carry its own colours, its
      own dialog and its own toast; now it wears the same ones as every app, so
      a theme picked here is the theme everywhere. mobile.js before ui.js. -->
-<script src="shared/skins.js?v=6a99a11d"></script>
-<script src="shared/boot.js?v=6a99a11d"></script>
-<script src="shared/day.js?v=6a99a11d"></script>
-<script src="shared/records.js?v=6a99a11d"></script>
-<script src="shared/journal.js?v=6a99a11d"></script>
-<script src="shared/dose.js?v=6a99a11d"></script>
-<script src="shared/grade.js?v=6a99a11d"></script>
-<script src="shared/chapter.js?v=6a99a11d"></script>
-<script src="shared/flow.js?v=6a99a11d"></script>
-<script src="shared/e1rm.js?v=6a99a11d"></script>
-<script src="shared/goals.js?v=6a99a11d"></script>
-<script src="shared/tasks.js?v=6a99a11d"></script>
-<script src="shared/measure.js?v=6a99a11d"></script>
-<script src="shared/chart.js?v=6a99a11d"></script>
-<script src="shared/muscles.js?v=6a99a11d"></script>
-<script src="shared/muscle-key.js?v=6a99a11d"></script>
-<script src="shared/mobile.js?v=6a99a11d"></script>
-<script src="shared/sound.js?v=6a99a11d"></script>
-<script src="shared/ui.js?v=6a99a11d"></script>
-<script src="shared/io.js?v=6a99a11d"></script>
-<script src="shared/icons.js?v=6a99a11d"></script>
+<script src="shared/skins.js?v=8a1b160b"></script>
+<script src="shared/boot.js?v=8a1b160b"></script>
+<script src="shared/day.js?v=8a1b160b"></script>
+<script src="shared/records.js?v=8a1b160b"></script>
+<script src="shared/journal.js?v=8a1b160b"></script>
+<script src="shared/dose.js?v=8a1b160b"></script>
+<script src="shared/grade.js?v=8a1b160b"></script>
+<script src="shared/chapter.js?v=8a1b160b"></script>
+<script src="shared/flow.js?v=8a1b160b"></script>
+<script src="shared/e1rm.js?v=8a1b160b"></script>
+<script src="shared/goals.js?v=8a1b160b"></script>
+<script src="shared/tasks.js?v=8a1b160b"></script>
+<script src="shared/measure.js?v=8a1b160b"></script>
+<script src="shared/chart.js?v=8a1b160b"></script>
+<script src="shared/muscles.js?v=8a1b160b"></script>
+<script src="shared/muscle-key.js?v=8a1b160b"></script>
+<script src="shared/mobile.js?v=8a1b160b"></script>
+<script src="shared/sound.js?v=8a1b160b"></script>
+<script src="shared/ui.js?v=8a1b160b"></script>
+<script src="shared/io.js?v=8a1b160b"></script>
+<script src="shared/icons.js?v=8a1b160b"></script>
 <!-- shared/import.js is fetched when "Bring in an old spreadsheet" is used
      (needImport), not on every open. -->
 <style>
@@ -1406,6 +1406,7 @@ function openOver(id) {
     probe(a);
   }
   o.classList.add('on');
+  if (window.Motion && !Motion.still()) Motion.play(o, [{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 200 });
   if (typeof Mobile !== 'undefined' && Mobile.trap) overRelease = Mobile.trap(closeOver);
   Mobile.feedback('open');
 }
