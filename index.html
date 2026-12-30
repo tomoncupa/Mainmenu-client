@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="fb8e7a42">
+<html lang="en" data-built="30c5b4e4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.178, 2026-12-30">
+<meta name="mb-version" content="1.0.179, 2026-12-30">
 <script>
 /* An app's home button, pressed in one of this page's own frames, opens
    this page inside the frame: a second home screen in a box, loading app
@@ -44,31 +44,31 @@ html.wmode #cardframes, html.wmode #over:empty { display: none; }
 <!-- The shared foundation. The home screen used to carry its own colours, its
      own dialog and its own toast; now it wears the same ones as every app, so
      a theme picked here is the theme everywhere. mobile.js before ui.js. -->
-<script src="shared/skins.js?v=fb8e7a42"></script>
-<script src="shared/boot.js?v=fb8e7a42"></script>
-<script src="shared/day.js?v=fb8e7a42"></script>
-<script src="shared/records.js?v=fb8e7a42"></script>
-<script src="shared/journal.js?v=fb8e7a42"></script>
-<script src="shared/fit.js?v=fb8e7a42"></script>
-<script src="shared/today.js?v=fb8e7a42"></script>
-<script src="shared/dose.js?v=fb8e7a42"></script>
-<script src="shared/grade.js?v=fb8e7a42"></script>
-<script src="shared/chapter.js?v=fb8e7a42"></script>
-<script src="shared/flow.js?v=fb8e7a42"></script>
-<script src="shared/e1rm.js?v=fb8e7a42"></script>
-<script src="shared/goals.js?v=fb8e7a42"></script>
-<script src="shared/tasks.js?v=fb8e7a42"></script>
-<script src="shared/measure.js?v=fb8e7a42"></script>
-<script src="shared/chart.js?v=fb8e7a42"></script>
-<script src="shared/muscles.js?v=fb8e7a42"></script>
-<script src="shared/muscle-key.js?v=fb8e7a42"></script>
-<script src="shared/element.js?v=fb8e7a42"></script>
-<script src="shared/cards.js?v=fb8e7a42"></script>
-<script src="shared/mobile.js?v=fb8e7a42"></script>
-<script src="shared/sound.js?v=fb8e7a42"></script>
-<script src="shared/ui.js?v=fb8e7a42"></script>
-<script src="shared/io.js?v=fb8e7a42"></script>
-<script src="shared/icons.js?v=fb8e7a42"></script>
+<script src="shared/skins.js?v=30c5b4e4"></script>
+<script src="shared/boot.js?v=30c5b4e4"></script>
+<script src="shared/day.js?v=30c5b4e4"></script>
+<script src="shared/records.js?v=30c5b4e4"></script>
+<script src="shared/journal.js?v=30c5b4e4"></script>
+<script src="shared/fit.js?v=30c5b4e4"></script>
+<script src="shared/today.js?v=30c5b4e4"></script>
+<script src="shared/dose.js?v=30c5b4e4"></script>
+<script src="shared/grade.js?v=30c5b4e4"></script>
+<script src="shared/chapter.js?v=30c5b4e4"></script>
+<script src="shared/flow.js?v=30c5b4e4"></script>
+<script src="shared/e1rm.js?v=30c5b4e4"></script>
+<script src="shared/goals.js?v=30c5b4e4"></script>
+<script src="shared/tasks.js?v=30c5b4e4"></script>
+<script src="shared/measure.js?v=30c5b4e4"></script>
+<script src="shared/chart.js?v=30c5b4e4"></script>
+<script src="shared/muscles.js?v=30c5b4e4"></script>
+<script src="shared/muscle-key.js?v=30c5b4e4"></script>
+<script src="shared/element.js?v=30c5b4e4"></script>
+<script src="shared/cards.js?v=30c5b4e4"></script>
+<script src="shared/mobile.js?v=30c5b4e4"></script>
+<script src="shared/sound.js?v=30c5b4e4"></script>
+<script src="shared/ui.js?v=30c5b4e4"></script>
+<script src="shared/io.js?v=30c5b4e4"></script>
+<script src="shared/icons.js?v=30c5b4e4"></script>
 <!-- shared/import.js is fetched when "Bring in an old spreadsheet" is used
      (needImport), not on every open. -->
 <style>
@@ -8001,28 +8001,8 @@ function seenOrder() {
   const p = pinnedToday();
   return byPlace().filter(i => i !== p);
 }
-/** nothing overlaps: a card that would is pushed down until it does not.
-    Nothing is ever pulled UP, which is what lets a gap stay a gap. */
-function settle(first) {
-  const cols = COLS;
-  const ord = byPlace().filter(i => layout[i].x);
-  if (first != null && ord.indexOf(first) > -1) { ord.splice(ord.indexOf(first), 1); ord.unshift(first); }
-  const done = [];
-  ord.forEach(i => {
-    const c = layout[i];
-    c.w = Math.min(c.w, cols);
-    c.x = Math.max(1, Math.min(c.x, cols - c.w + 1));
-    c.y = Math.max(1, c.y);
-    const hit = o => c.x < o.x + o.w && o.x < c.x + c.w && c.y < o.y + o.h && o.y < c.y + hOf(i);
-    let guard = 0;
-    while (guard++ < 500) {
-      const o = done.find(hit);
-      if (!o) break;
-      c.y = o.y + o.h;
-    }
-    done.push({ x: c.x, y: c.y, w: c.w, h: hOf(i) });
-  });
-}
+/** nothing overlaps (Cards.settle) */
+const settle = first => Cards.settle(layout, COLS, first, effH);
 /** where the grid's cells are, in pixels, right now */
 function gridMetrics() {
   const g = $('#grid'), r = g.getBoundingClientRect();
