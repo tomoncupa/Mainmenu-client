@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-built="ea40b56e">
+<html lang="en" data-built="fb8e7a42">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="mb-version" content="1.0.147, 2026-12-30">
+<meta name="mb-version" content="1.0.148, 2026-12-30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
-<script src="../shared/skins.js?v=ea40b56e"></script>
-<script src="../shared/day.js?v=ea40b56e"></script>
+<script src="../shared/skins.js?v=fb8e7a42"></script>
+<script src="../shared/day.js?v=fb8e7a42"></script>
 <!-- What an open reads: only the types this app shows (records.js, A PAGE'S
      OWN LIST). Another app's rows never slow this one down. A type STATUS or a
      shared file here starts reading goes on this list; _review.html fails
@@ -28,26 +28,27 @@ window.MB_READS = ['setting', 'field', 'ev', 'day', 'food', 'meal', 'spend', 'ac
   'flow', 'fbox', 'farrow', 'fwalk', 'phone', 'pplace', 'papp', 'conflict'];
 window.MB_LATER = ['take', 'plan'];
 </script>
-<script src="../shared/records.js?v=ea40b56e"></script>
-<script src="../shared/journal.js?v=ea40b56e"></script>
-<script src="../shared/todoist.js?v=ea40b56e"></script>
-<script src="../shared/tasks.js?v=ea40b56e"></script>
-<script src="../shared/dose.js?v=ea40b56e"></script>
-<script src="../shared/grade.js?v=ea40b56e"></script>
-<script src="../shared/chapter.js?v=ea40b56e"></script>
-<script src="../shared/flow.js?v=ea40b56e"></script>
-<script src="../shared/strip.js?v=ea40b56e"></script>
-<script src="../shared/check.js?v=ea40b56e"></script>
-<script src="../shared/food.js?v=ea40b56e"></script>
-<script src="../shared/chart.js?v=ea40b56e"></script>
-<script src="../shared/mobile.js?v=ea40b56e"></script>
-<script src="../shared/sound.js?v=ea40b56e"></script>
-<script src="../shared/ui.js?v=ea40b56e"></script>
-<script src="../shared/io.js?v=ea40b56e"></script>
-<script src="../shared/nutrients.js?v=ea40b56e"></script>
-<script src="../shared/icons.js?v=ea40b56e"></script>
-<script src="../shared/health.js?v=ea40b56e"></script>
-<script src="../shared/notice.js?v=ea40b56e"></script>
+<script src="../shared/records.js?v=fb8e7a42"></script>
+<script src="../shared/journal.js?v=fb8e7a42"></script>
+<script src="../shared/fit.js?v=fb8e7a42"></script>
+<script src="../shared/todoist.js?v=fb8e7a42"></script>
+<script src="../shared/tasks.js?v=fb8e7a42"></script>
+<script src="../shared/dose.js?v=fb8e7a42"></script>
+<script src="../shared/grade.js?v=fb8e7a42"></script>
+<script src="../shared/chapter.js?v=fb8e7a42"></script>
+<script src="../shared/flow.js?v=fb8e7a42"></script>
+<script src="../shared/strip.js?v=fb8e7a42"></script>
+<script src="../shared/check.js?v=fb8e7a42"></script>
+<script src="../shared/food.js?v=fb8e7a42"></script>
+<script src="../shared/chart.js?v=fb8e7a42"></script>
+<script src="../shared/mobile.js?v=fb8e7a42"></script>
+<script src="../shared/sound.js?v=fb8e7a42"></script>
+<script src="../shared/ui.js?v=fb8e7a42"></script>
+<script src="../shared/io.js?v=fb8e7a42"></script>
+<script src="../shared/nutrients.js?v=fb8e7a42"></script>
+<script src="../shared/icons.js?v=fb8e7a42"></script>
+<script src="../shared/health.js?v=fb8e7a42"></script>
+<script src="../shared/notice.js?v=fb8e7a42"></script>
 
 <style>
 /* ── the system, decided once ──────────────────────────────────────────
@@ -7622,7 +7623,7 @@ function drawDayShape(m) {
 
   /* Where the day was spent, if BLOCK published one. Same clock, so the two
      read together. */
-  const plan = Rec.get('plan', d, 'routine');
+  const plan = window.Fit ? Fit.plan(d) : Rec.get('plan', d, 'routine');
   if (plan && (plan.blocks || []).length) {
     const c2 = card('Planned', plan.name || '');
     const list = el('div', 'list');

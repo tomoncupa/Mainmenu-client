@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="ea40b56e">
+<html lang="en" data-built="fb8e7a42">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.116, 2026-12-30">
+<meta name="mb-version" content="1.0.117, 2026-12-30">
 <title>TRAIN</title>
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0B0E14">
@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
-<script src="../shared/skins.js?v=ea40b56e"></script>
-<script src="../shared/boot.js?v=ea40b56e"></script>
-<script src="../shared/day.js?v=ea40b56e"></script>
-<script src="../shared/records.js?v=ea40b56e"></script>
+<script src="../shared/skins.js?v=fb8e7a42"></script>
+<script src="../shared/boot.js?v=fb8e7a42"></script>
+<script src="../shared/day.js?v=fb8e7a42"></script>
+<script src="../shared/records.js?v=fb8e7a42"></script>
 <script>
 /* ═══════════════════ A CLIENT'S TRAIN ═══════════════════
    Tom, 2026-09-22: COACH "should act exactly like train just on their
@@ -109,16 +109,16 @@
   };
 })();
 </script>
-<script src="../shared/mobile.js?v=ea40b56e"></script>
-<script src="../shared/sound.js?v=ea40b56e"></script>
-<script src="../shared/ui.js?v=ea40b56e"></script>
-<script src="../shared/io.js?v=ea40b56e"></script>
-<script src="../shared/icons.js?v=ea40b56e"></script>
-<script src="../shared/chart.js?v=ea40b56e"></script>
-<script src="../shared/muscles.js?v=ea40b56e"></script>
-<script src="../shared/e1rm.js?v=ea40b56e"></script>
-<script src="../shared/range.js?v=ea40b56e"></script>
-<script src="../shared/health.js?v=ea40b56e"></script>
+<script src="../shared/mobile.js?v=fb8e7a42"></script>
+<script src="../shared/sound.js?v=fb8e7a42"></script>
+<script src="../shared/ui.js?v=fb8e7a42"></script>
+<script src="../shared/io.js?v=fb8e7a42"></script>
+<script src="../shared/icons.js?v=fb8e7a42"></script>
+<script src="../shared/chart.js?v=fb8e7a42"></script>
+<script src="../shared/muscles.js?v=fb8e7a42"></script>
+<script src="../shared/e1rm.js?v=fb8e7a42"></script>
+<script src="../shared/range.js?v=fb8e7a42"></script>
+<script src="../shared/health.js?v=fb8e7a42"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -10651,6 +10651,7 @@ TRAIN.fromCoach = function () {
       try { n = TRAIN.takeProgram(p.body); } catch (e) { return; }
       names.push(n.name);
       Cloud.opened(p.id).catch(function () {});
+      TRAIN.sayGot(p);
     });
     if (names.length) {
       UI.toast('<b>' + names.map(UI.esc).join(', ') + '</b> from your coach ' + (names.length > 1 ? 'are' : 'is') + ' in Training Routines');
@@ -10658,6 +10659,15 @@ TRAIN.fromCoach = function () {
     }
     return names.length;
   }, function () { return 0; });
+};
+/* A program that is in tells the coach so (1.0.117, 2026-12-30): one small
+   parcel, `got@<program>`, through the outbox like any send, so COACH says
+   Arrived for what is really in this TRAIN and not for what was only sent.
+   `sent` is the send it answers. Nothing of the log goes with it. */
+TRAIN.sayGot = function (p) {
+  if (!Cloud.post || String(p.body.id || '').indexOf('c-') !== 0) return;
+  Cloud.post([{ to: 'coach', id: 'got@' + p.body.id, kind: 'got',
+    bag: { kind: 'motherbase-got', v: 1, id: p.body.id, sent: p.at, at: new Date().toISOString() } }]).catch(function () {});
 };
 document.addEventListener('visibilitychange', function () {
   if (!document.hidden && Date.now() - (TRAIN._inboxAt || 0) > 300000) TRAIN.fromCoach();
