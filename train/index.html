@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="23437894">
+<html lang="en" data-built="a1d188d0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.118, 2026-12-30">
+<meta name="mb-version" content="1.0.119, 2026-12-30">
 <title>TRAIN</title>
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0B0E14">
@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
-<script src="../shared/skins.js?v=23437894"></script>
-<script src="../shared/boot.js?v=23437894"></script>
-<script src="../shared/day.js?v=23437894"></script>
-<script src="../shared/records.js?v=23437894"></script>
+<script src="../shared/skins.js?v=a1d188d0"></script>
+<script src="../shared/boot.js?v=a1d188d0"></script>
+<script src="../shared/day.js?v=a1d188d0"></script>
+<script src="../shared/records.js?v=a1d188d0"></script>
 <script>
 /* ═══════════════════ A CLIENT'S TRAIN ═══════════════════
    Tom, 2026-09-22: COACH "should act exactly like train just on their
@@ -109,16 +109,16 @@
   };
 })();
 </script>
-<script src="../shared/mobile.js?v=23437894"></script>
-<script src="../shared/sound.js?v=23437894"></script>
-<script src="../shared/ui.js?v=23437894"></script>
-<script src="../shared/io.js?v=23437894"></script>
-<script src="../shared/icons.js?v=23437894"></script>
-<script src="../shared/chart.js?v=23437894"></script>
-<script src="../shared/muscles.js?v=23437894"></script>
-<script src="../shared/e1rm.js?v=23437894"></script>
-<script src="../shared/range.js?v=23437894"></script>
-<script src="../shared/health.js?v=23437894"></script>
+<script src="../shared/mobile.js?v=a1d188d0"></script>
+<script src="../shared/sound.js?v=a1d188d0"></script>
+<script src="../shared/ui.js?v=a1d188d0"></script>
+<script src="../shared/io.js?v=a1d188d0"></script>
+<script src="../shared/icons.js?v=a1d188d0"></script>
+<script src="../shared/chart.js?v=a1d188d0"></script>
+<script src="../shared/muscles.js?v=a1d188d0"></script>
+<script src="../shared/e1rm.js?v=a1d188d0"></script>
+<script src="../shared/range.js?v=a1d188d0"></script>
+<script src="../shared/health.js?v=a1d188d0"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -14370,6 +14370,7 @@ function boot() {
   if (!TRAIN.placed && !TRAIN.placeTouched) TRAIN.placeBack();
   draw();
   TRAIN.placeSettle();
+  SHEET_PLACE.settle();
   /* Tom, 2026-09-25: TRAIN opens on the first exercise of today's session
      that still has a set waiting, so at the gym the first tap is the set. A
      day with nothing waiting opens on the log as before. Once, when the store
@@ -14491,6 +14492,22 @@ TRAIN.placeSettle = function () {
 document.addEventListener('visibilitychange', function () { if (document.hidden) TRAIN.placeSave(); });
 addEventListener('pagehide', function () { TRAIN.placeSave(); });
 
+/* A comment half written, on a set or on the session: the sheet and its words
+   (Mobile.keepPlace). The rest of the place is TRAIN's own, above. */
+commentDialog = Mobile.placed('comment', commentDialog);
+TRAIN.commentWorkout = Mobile.placed('session', TRAIN.commentWorkout);
+var SHEET_PLACE = Mobile.keepPlace({
+  id: PLACE_ID + '.sheet', frame: !!CLIENT, scroll: [],
+  skip: /[?&](import=1|block=)/.test(location.search) || (!!CLIENT && !/[?&]place=1/.test(location.search)),
+  get: function () { return { date: TRAIN.date }; },
+  sheets: {
+    comment: { fn: commentDialog, fresh: function (a) {
+      var s = a[1] === TRAIN.date && TRAIN.setsOn(a[1]).filter(function (x) { return x.key === a[0].key; })[0];
+      return s ? [s, a[1], a[2]] : null;
+    } },
+    session: { fn: TRAIN.commentWorkout, fresh: function (a) { return TRAIN.placed ? a : null; } },
+  },
+});
 var trainBooted = false;
 setTimeout(function () {
   if (trainBooted || !(Rec.count('set') || Rec.count('exercise'))) return;

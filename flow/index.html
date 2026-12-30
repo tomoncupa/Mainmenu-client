@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-built="23437894">
+<html lang="en" data-built="a1d188d0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="mb-version" content="1.0.4, 2026-12-29">
+<meta name="mb-version" content="1.0.5, 2026-12-30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,17 +20,17 @@
      for the day and bullets as well." The card is shared/flow.js's
      Flow.card, the same one the home screen's FLOW card draws; the flow
      itself is drawn and edited in BLOCK's Flow tab on the PC. -->
-<script src="../shared/skins.js?v=23437894"></script>
-<script src="../shared/boot.js?v=23437894"></script>
-<script src="../shared/day.js?v=23437894"></script>
-<script src="../shared/records.js?v=23437894"></script>
-<script src="../shared/journal.js?v=23437894"></script>
-<script src="../shared/flow.js?v=23437894"></script>
-<script src="../shared/mobile.js?v=23437894"></script>
-<script src="../shared/sound.js?v=23437894"></script>
-<script src="../shared/ui.js?v=23437894"></script>
-<script src="../shared/io.js?v=23437894"></script>
-<script src="../shared/icons.js?v=23437894"></script>
+<script src="../shared/skins.js?v=a1d188d0"></script>
+<script src="../shared/boot.js?v=a1d188d0"></script>
+<script src="../shared/day.js?v=a1d188d0"></script>
+<script src="../shared/records.js?v=a1d188d0"></script>
+<script src="../shared/journal.js?v=a1d188d0"></script>
+<script src="../shared/flow.js?v=a1d188d0"></script>
+<script src="../shared/mobile.js?v=a1d188d0"></script>
+<script src="../shared/sound.js?v=a1d188d0"></script>
+<script src="../shared/ui.js?v=a1d188d0"></script>
+<script src="../shared/io.js?v=a1d188d0"></script>
+<script src="../shared/icons.js?v=a1d188d0"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -149,6 +149,7 @@ function build() {
      act like a custom option"): what he typed is where he is now, off the
      flow, and the ways back are drawn under it */
   ta = document.createElement('input');
+  ta.dataset.draft = 'line';
   ta.type = 'text'; ta.className = 'mb-input'; ta.placeholder = 'Something else'; ta.setAttribute('aria-label', 'Something else');
   ta.setAttribute('autocapitalize', 'sentences');
   ta.setAttribute('enterkeyhint', 'done');
@@ -282,7 +283,9 @@ function openSettings() {
 }
 
 build();
-Rec.ready(() => { paintCard(); paintNote(); paintList(); });
+/* a line half typed, and the scroll, after the phone dropped the page */
+const PLACE = Mobile.keepPlace({ id: APP.id });
+Rec.ready(() => { paintCard(); paintNote(); paintList(); PLACE.settle(); });
 let soonT = null;
 Rec.on(() => { clearTimeout(soonT); soonT = setTimeout(() => { paintCard(); paintNote(); paintList(); }, 150); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { paintCard(); paintNote(); paintList(); } });

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="23437894">
+<html lang="en" data-built="a1d188d0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.49, 2026-12-30">
+<meta name="mb-version" content="1.0.50, 2026-12-30">
 <title>QUESTS</title>
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0B0E14">
@@ -13,24 +13,24 @@
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
 <!-- The shared foundation. quest/CLAUDE.md is this app's brief. -->
-<script src="../shared/skins.js?v=23437894"></script>
-<script src="../shared/boot.js?v=23437894"></script>
-<script src="../shared/day.js?v=23437894"></script>
-<script src="../shared/records.js?v=23437894"></script>
-<script src="../shared/journal.js?v=23437894"></script>
-<script src="../shared/fit.js?v=23437894"></script>
-<script src="../shared/chapter.js?v=23437894"></script>
-<script src="../shared/e1rm.js?v=23437894"></script>
-<script src="../shared/goals.js?v=23437894"></script>
-<script src="../shared/tasks.js?v=23437894"></script>
-<script src="../shared/notice.js?v=23437894"></script>
-<script src="../shared/todoist.js?v=23437894"></script>
-<script src="../shared/mobile.js?v=23437894"></script>
-<script src="../shared/sound.js?v=23437894"></script>
-<script src="../shared/ui.js?v=23437894"></script>
-<script src="../shared/io.js?v=23437894"></script>
-<script src="../shared/health.js?v=23437894"></script>
-<script src="../shared/icons.js?v=23437894"></script>
+<script src="../shared/skins.js?v=a1d188d0"></script>
+<script src="../shared/boot.js?v=a1d188d0"></script>
+<script src="../shared/day.js?v=a1d188d0"></script>
+<script src="../shared/records.js?v=a1d188d0"></script>
+<script src="../shared/journal.js?v=a1d188d0"></script>
+<script src="../shared/fit.js?v=a1d188d0"></script>
+<script src="../shared/chapter.js?v=a1d188d0"></script>
+<script src="../shared/e1rm.js?v=a1d188d0"></script>
+<script src="../shared/goals.js?v=a1d188d0"></script>
+<script src="../shared/tasks.js?v=a1d188d0"></script>
+<script src="../shared/notice.js?v=a1d188d0"></script>
+<script src="../shared/todoist.js?v=a1d188d0"></script>
+<script src="../shared/mobile.js?v=a1d188d0"></script>
+<script src="../shared/sound.js?v=a1d188d0"></script>
+<script src="../shared/ui.js?v=a1d188d0"></script>
+<script src="../shared/io.js?v=a1d188d0"></script>
+<script src="../shared/health.js?v=a1d188d0"></script>
+<script src="../shared/icons.js?v=a1d188d0"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -4022,6 +4022,9 @@ function ensureAddBar() {
   ADD = {
     setView(info) { view = info; if (!inp.value) { ignore = []; } paint(); },
     focus() { inp.focus(); },
+    /* the half-typed line whole: its words, and what was picked or let go (PLACE) */
+    keep: () => (inp.value.trim() ? { v: inp.value, ignore: ignore, set: set } : null),
+    putBack(k) { if (!k || inp.value) return; inp.value = k.v; ignore = k.ignore || []; set = k.set || {}; paint(); },
     input: inp,
   };
 }
@@ -4111,11 +4114,11 @@ function projectMenu(p, anchor) {
 /* ══════════════ EDITING ONE TASK ══════════════
    The words, then Date, Priority and Project as chips, like Todoist's task
    view. Anything new typed into the words is read out of them on save. */
-function editSheet(x) {
+function editSheet(x, kept) {
   const cur = Rec.get('note', x.date, x.key);
   if (!cur) return;
   x = Object.assign({ key: x.key, date: x.date }, cur);
-  const st = { due: dueOf(x) || '', at: x.at || null, rep: x.rep || null, pri: x.pri || 0, proj: x.proj || '', projName: '', aim: x.aim || '' };
+  const st = kept || { due: dueOf(x) || '', at: x.at || null, rep: x.rep || null, pri: x.pri || 0, proj: x.proj || '', projName: '', aim: x.aim || '' };
   let input = null;
   const save = () => {
     const p = parseQuest(input.value);
@@ -4143,6 +4146,7 @@ function editSheet(x) {
       b.appendChild(chips);
       b.appendChild(inline);
       const paint = () => {
+        if (h && h.place) h.place.a = [{ key: x.key, date: x.date }, st];
         chips.innerHTML = '';
         const mk = (label, cls, fn) => { const c = el('button', 'chip' + (cls ? ' ' + cls : ''), label); c.type = 'button'; c.onclick = () => fn(c); chips.appendChild(c); };
         mk(ico('calendar') + ' ' + esc(st.due || st.at ? whenLabel(st.due, st.at) : 'Date') + (st.rep ? ' · ' + esc(repLabel(st.rep)) : ''),
@@ -4190,8 +4194,26 @@ document.addEventListener('keydown', e => {
 phoneChrome();
 Rec.on(() => { if (!TD.st.quiet) draw(); });
 Day.on(draw);
+/* ── where he was, after the phone dropped the page (Mobile.keepPlace) ──
+   The view was already kept; now the calendar's month and day, the scroll,
+   the line half typed, the week draft and a task being edited are too. */
+editSheet = Mobile.placed('edit', editSheet);
+const PLACE = Mobile.keepPlace({
+  id: APP.id,
+  skip: location.hash === '#add',
+  get: () => ({ view: VIEW, m: calMonth, d: calDay, add: ADD ? ADD.keep() : null, wk: DRAFT.ws ? DRAFT : null, wko: DRAFT_OPEN }),
+  put: s => {
+    if (s.view) VIEW = s.view;
+    if (s.m) calMonth = s.m;
+    calDay = s.d || '';
+    if (s.wk) DRAFT = s.wk;
+    DRAFT_OPEN = !!s.wko;
+  },
+  sheets: { edit: { fn: editSheet } },
+});
 draw();
-Rec.ready(draw);
+if (PLACE.back && ADD) ADD.putBack(PLACE.back.add);
+Rec.ready(() => { draw(); PLACE.settle(); });
 /* Now and Next on BLOCK's rows move with the clock. */
 setInterval(() => { if (!POP) draw(); }, 60000);
 if (location.hash === '#add' && ADD) UI.focusSoon(ADD.input);

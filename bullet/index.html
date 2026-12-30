@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-built="23437894">
+<html lang="en" data-built="a1d188d0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="mb-version" content="1.0.4, 2026-12-29">
+<meta name="mb-version" content="1.0.5, 2026-12-30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,15 +21,15 @@
      home screen from the browser. Everything a line IS comes from
      shared/journal.js, the same engine STATUS, LOG and QUESTS write with, and
      what it asks for (times, mood) follows STATUS's Settings, BULLETS. -->
-<script src="../shared/skins.js?v=23437894"></script>
-<script src="../shared/day.js?v=23437894"></script>
-<script src="../shared/records.js?v=23437894"></script>
-<script src="../shared/journal.js?v=23437894"></script>
-<script src="../shared/mobile.js?v=23437894"></script>
-<script src="../shared/sound.js?v=23437894"></script>
-<script src="../shared/ui.js?v=23437894"></script>
-<script src="../shared/io.js?v=23437894"></script>
-<script src="../shared/icons.js?v=23437894"></script>
+<script src="../shared/skins.js?v=a1d188d0"></script>
+<script src="../shared/day.js?v=a1d188d0"></script>
+<script src="../shared/records.js?v=a1d188d0"></script>
+<script src="../shared/journal.js?v=a1d188d0"></script>
+<script src="../shared/mobile.js?v=a1d188d0"></script>
+<script src="../shared/sound.js?v=a1d188d0"></script>
+<script src="../shared/ui.js?v=a1d188d0"></script>
+<script src="../shared/io.js?v=a1d188d0"></script>
+<script src="../shared/icons.js?v=a1d188d0"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -129,6 +129,7 @@ function build() {
     kind = v; paintExtras();
   }));
   ta = document.createElement('textarea');
+  ta.dataset.draft = 'line';
   ta.rows = 2;
   ta.placeholder = 'Bullet';
   ta.setAttribute('autocapitalize', 'sentences');
@@ -346,8 +347,15 @@ function openSettings() {
 /* Paint from what is on the device now, then again when the big half of
    the store lands, and whenever a row changes (a line synced in, a line
    written in another tab). */
+/* the line half written, its kind, times and mood, after the phone dropped the
+   page (Mobile.keepPlace); nothing written, nothing kept */
+const PLACE = Mobile.keepPlace({
+  id: APP.id,
+  get: () => (ta && ta.value.trim() ? { kind: kind, at: atVal, end: endVal, mood: moodVal, feel: feelVal } : {}),
+  put: s => { if (s.kind) { kind = s.kind; atVal = s.at || ''; endVal = s.end || ''; moodVal = s.mood == null ? null : s.mood; feelVal = s.feel || ''; } },
+});
 build();
-Rec.ready(() => { paintList(); paintExtras(); });
+Rec.ready(() => { paintList(); paintExtras(); PLACE.settle(); });
 let soonT = null;
 Rec.on(() => { clearTimeout(soonT); soonT = setTimeout(paintList, 120); });
 </script>
