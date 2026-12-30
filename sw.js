@@ -65,7 +65,7 @@
 /* Replaced by tools/build-client.py. 'live' never changes here, which is
    correct: with nothing stamped, every entry is refreshed by the rule above
    on every online fetch, so there is no old copy to throw away. */
-const STAMP = '8a1b160b';
+const STAMP = '1c61fa02';
 const CACHE = 'mb-' + STAMP;
 
 const PRECACHE = [
@@ -88,43 +88,43 @@ const PRECACHE = [
   "log/index.html",
   "quest/",
   "quest/index.html",
-  "shared/boot.js?v=8a1b160b",
-  "shared/chapter.js?v=8a1b160b",
-  "shared/chart.js?v=8a1b160b",
-  "shared/check.js?v=8a1b160b",
-  "shared/cloud.js?v=8a1b160b",
-  "shared/creatures.js?v=8a1b160b",
-  "shared/day.js?v=8a1b160b",
-  "shared/demo.js?v=8a1b160b",
-  "shared/dose.js?v=8a1b160b",
-  "shared/e1rm.js?v=8a1b160b",
-  "shared/flow.js?v=8a1b160b",
-  "shared/food.js?v=8a1b160b",
-  "shared/goals.js?v=8a1b160b",
-  "shared/grade.js?v=8a1b160b",
-  "shared/health.js?v=8a1b160b",
-  "shared/icons.js?v=8a1b160b",
-  "shared/import.js?v=8a1b160b",
-  "shared/io.js?v=8a1b160b",
-  "shared/journal.js?v=8a1b160b",
-  "shared/measure.js?v=8a1b160b",
-  "shared/mobile.js?v=8a1b160b",
-  "shared/motion.js?v=8a1b160b",
-  "shared/muscle-key.js?v=8a1b160b",
-  "shared/muscles.js?v=8a1b160b",
-  "shared/notice.js?v=8a1b160b",
-  "shared/nutrients.js?v=8a1b160b",
-  "shared/phone.js?v=8a1b160b",
-  "shared/range.js?v=8a1b160b",
-  "shared/records.js?v=8a1b160b",
-  "shared/report.js?v=8a1b160b",
-  "shared/skins.js?v=8a1b160b",
+  "shared/boot.js?v=1c61fa02",
+  "shared/chapter.js?v=1c61fa02",
+  "shared/chart.js?v=1c61fa02",
+  "shared/check.js?v=1c61fa02",
+  "shared/cloud.js?v=1c61fa02",
+  "shared/creatures.js?v=1c61fa02",
+  "shared/day.js?v=1c61fa02",
+  "shared/demo.js?v=1c61fa02",
+  "shared/dose.js?v=1c61fa02",
+  "shared/e1rm.js?v=1c61fa02",
+  "shared/flow.js?v=1c61fa02",
+  "shared/food.js?v=1c61fa02",
+  "shared/goals.js?v=1c61fa02",
+  "shared/grade.js?v=1c61fa02",
+  "shared/health.js?v=1c61fa02",
+  "shared/icons.js?v=1c61fa02",
+  "shared/import.js?v=1c61fa02",
+  "shared/io.js?v=1c61fa02",
+  "shared/journal.js?v=1c61fa02",
+  "shared/measure.js?v=1c61fa02",
+  "shared/mobile.js?v=1c61fa02",
+  "shared/motion.js?v=1c61fa02",
+  "shared/muscle-key.js?v=1c61fa02",
+  "shared/muscles.js?v=1c61fa02",
+  "shared/notice.js?v=1c61fa02",
+  "shared/nutrients.js?v=1c61fa02",
+  "shared/phone.js?v=1c61fa02",
+  "shared/range.js?v=1c61fa02",
+  "shared/records.js?v=1c61fa02",
+  "shared/report.js?v=1c61fa02",
+  "shared/skins.js?v=1c61fa02",
   "shared/skins.json",
-  "shared/sound.js?v=8a1b160b",
-  "shared/strip.js?v=8a1b160b",
-  "shared/tasks.js?v=8a1b160b",
-  "shared/todoist.js?v=8a1b160b",
-  "shared/ui.js?v=8a1b160b",
+  "shared/sound.js?v=1c61fa02",
+  "shared/strip.js?v=1c61fa02",
+  "shared/tasks.js?v=1c61fa02",
+  "shared/todoist.js?v=1c61fa02",
+  "shared/ui.js?v=1c61fa02",
   "status/",
   "status/index.html",
   "style/",
@@ -263,6 +263,8 @@ const fresh = req => {
    dropped between requests; the worst that does is one ordinary open. */
 const FRESH_MS = 20000;
 const SLOW_MS = 3000;
+/* how long the background refresh of a file already kept lets the page draw first */
+const LATER_MS = 1500;
 let freshUntil = 0;
 const bare = url => {
   const u = new URL(url.href);
@@ -437,8 +439,12 @@ self.addEventListener('fetch', e => {
      and CHANGED is told if they differ: the page asking `check` is then
      told it is running the old one. A folder address, ".../status/", also
      finds a kept index.html. */
-  const bg = fetch(fresh(req)).then(r => ({ r: r, copy: r.clone() }));
+  /* The asking waits LATER_MS when there is a kept copy (2026-12-30): an app
+     is thirty files, and thirty requests and comparisons at the moment it
+     opens were taking the phone away from drawing it. */
   const kept = lookup(req, req.mode === 'navigate').then(hit => ({ hit: hit, old: hit ? hit.clone() : null }));
+  const bg = kept.then(k => k.hit ? new Promise(res => setTimeout(res, LATER_MS)) : null, () => null)
+    .then(() => fetch(fresh(req))).then(r => ({ r: r, copy: r.clone() }));
   e.waitUntil(track(Promise.all([bg, kept]).then(a => store(req, a[0].copy, a[1].old))).catch(() => {}));
   e.respondWith(kept.then(k => own(k.hit) || bg.then(n => own(n.r))).catch(() => offline()));
 });
