@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="ead71fd4">
+<html lang="en" data-built="992ece73">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.50, 2026-12-29">
+<meta name="mb-version" content="1.0.51, 2026-12-30">
 <title>BLOCK — routine scheduler</title>
 <link rel="icon" href="icon-192.png">
 <!-- No font link. skins.js fetches the face the chosen theme asks for and
@@ -1027,11 +1027,11 @@ footer .sp{flex:1}
 <!-- The touch layer. One line, and this app gets safe areas, real tap
      targets, no zoom-on-focus, contained overscroll, keyboard handling
      and the back gesture closing what is open. -->
-<script src="../shared/skins.js?v=ead71fd4"></script>
-<script src="../shared/icons.js?v=ead71fd4"></script>
-<script src="../shared/mobile.js?v=ead71fd4"></script>
-<script src="../shared/sound.js?v=ead71fd4"></script>
-<script src="../shared/ui.js?v=ead71fd4"></script>
+<script src="../shared/skins.js?v=992ece73"></script>
+<script src="../shared/icons.js?v=992ece73"></script>
+<script src="../shared/mobile.js?v=992ece73"></script>
+<script src="../shared/sound.js?v=992ece73"></script>
+<script src="../shared/ui.js?v=992ece73"></script>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 </head>
 <body>
@@ -1133,7 +1133,7 @@ footer .sp{flex:1}
 <div id="toast"></div>
 <div id="tip"></div>
 
-<script src="../shared/day.js?v=ead71fd4"></script>
+<script src="../shared/day.js?v=992ece73"></script>
 <script>
 /* Per app, not per suite: BLOCK can wear Block while STATUS wears Ice.
 
@@ -1153,14 +1153,14 @@ Skins.load('../shared/skins.json').then(() => {
    different paths rather than a different colour. */
 if (window.Icons) Icons.paint();
 </script>
-<script src="../shared/records.js?v=ead71fd4"></script>
-<script src="../shared/io.js?v=ead71fd4"></script>
-<script src="../shared/chapter.js?v=ead71fd4"></script>
-<script src="../shared/journal.js?v=ead71fd4"></script>
-<script src="../shared/grade.js?v=ead71fd4"></script>
-<script src="../shared/flow.js?v=ead71fd4"></script>
-<script src="../shared/goals.js?v=ead71fd4"></script>
-<script src="../shared/tasks.js?v=ead71fd4"></script>
+<script src="../shared/records.js?v=992ece73"></script>
+<script src="../shared/io.js?v=992ece73"></script>
+<script src="../shared/chapter.js?v=992ece73"></script>
+<script src="../shared/journal.js?v=992ece73"></script>
+<script src="../shared/grade.js?v=992ece73"></script>
+<script src="../shared/flow.js?v=992ece73"></script>
+<script src="../shared/goals.js?v=992ece73"></script>
+<script src="../shared/tasks.js?v=992ece73"></script>
 <script>
 /* ══════════════════════════ LIFEOS KERNEL v2 ══════════════════════════
    Identical in every app that shares data — edit the copy in index.html and
@@ -4303,10 +4303,8 @@ function renderDateBar(bar) {
   back.onclick = () => goDate(shiftDate(key, -1));
   bar.appendChild(back);
 
-  /* The label IS the date picker. `showPicker` is the supported way to open a
-     date input from a click on something else; where it is missing the input
-     is still focusable, so the control degrades to a normal date field rather
-     than to nothing. */
+  /* The label IS the date picker: a press opens the shared mini calendar
+     (`UI.openDay`), which writes the hidden input below. */
   const jump = document.createElement('input');
   jump.type = 'date'; jump.value = key; jump.className = 'datejump';
   jump.tabIndex = -1;
@@ -4324,6 +4322,7 @@ function renderDateBar(bar) {
     (v ? '' : '<span>nothing runs on this day</span>');
   lab.dataset.tip = 'Jump to a date';
   lab.onclick = () => {
+    if (window.UI && UI.openDay) return UI.openDay(jump, lab);
     try { jump.showPicker(); } catch (e) { jump.focus(); jump.click(); }
   };
   bar.appendChild(lab);
