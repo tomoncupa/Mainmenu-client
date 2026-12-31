@@ -1,4 +1,4 @@
 # The newest Motherbase Setup. Written by tools/build-client.py.
 file=Motherbase Setup 2026-12-31.exe
-sha256=b2844b477a78ef40f79cb043cdea4ebd47e12b6dc89378656198b273ba799156
-size=6325760
+sha256=50672274d225ada81d9cfcc6a27baf51b2581640eec1ceca8ae0265eefe85575
+size=6353920
