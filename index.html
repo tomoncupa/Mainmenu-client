@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="791338ca">
+<html lang="en" data-built="2d1d4ebc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.192, 2026-12-31">
+<meta name="mb-version" content="1.0.193, 2026-12-31">
 <script>
 /* An app's home button, pressed in one of this page's own frames, opens
    this page inside the frame: a second home screen in a box, loading app
@@ -44,34 +44,34 @@ html.wmode #cardframes, html.wmode #over:empty { display: none; }
 <!-- The shared foundation. The home screen used to carry its own colours, its
      own dialog and its own toast; now it wears the same ones as every app, so
      a theme picked here is the theme everywhere. mobile.js before ui.js. -->
-<script src="shared/skins.js?v=791338ca"></script>
-<script src="shared/boot.js?v=791338ca"></script>
-<script src="shared/day.js?v=791338ca"></script>
-<script src="shared/records.js?v=791338ca"></script>
-<script src="shared/journal.js?v=791338ca"></script>
-<script src="shared/fit.js?v=791338ca"></script>
-<script src="shared/today.js?v=791338ca"></script>
-<script src="shared/dose.js?v=791338ca"></script>
-<script src="shared/grade.js?v=791338ca"></script>
-<script src="shared/chapter.js?v=791338ca"></script>
-<script src="shared/flow.js?v=791338ca"></script>
-<script src="shared/e1rm.js?v=791338ca"></script>
-<script src="shared/goals.js?v=791338ca"></script>
-<script src="shared/tasks.js?v=791338ca"></script>
-<script src="shared/quests.js?v=791338ca"></script>
-<script src="shared/measure.js?v=791338ca"></script>
-<script src="shared/chart.js?v=791338ca"></script>
-<script src="shared/muscles.js?v=791338ca"></script>
-<script src="shared/muscle-key.js?v=791338ca"></script>
-<script src="shared/element.js?v=791338ca"></script>
-<script src="shared/cal.js?v=791338ca"></script>
-<script src="shared/cards.js?v=791338ca"></script>
-<script src="shared/body.js?v=791338ca"></script>
-<script src="shared/mobile.js?v=791338ca"></script>
-<script src="shared/sound.js?v=791338ca"></script>
-<script src="shared/ui.js?v=791338ca"></script>
-<script src="shared/io.js?v=791338ca"></script>
-<script src="shared/icons.js?v=791338ca"></script>
+<script src="shared/skins.js?v=2d1d4ebc"></script>
+<script src="shared/boot.js?v=2d1d4ebc"></script>
+<script src="shared/day.js?v=2d1d4ebc"></script>
+<script src="shared/records.js?v=2d1d4ebc"></script>
+<script src="shared/journal.js?v=2d1d4ebc"></script>
+<script src="shared/fit.js?v=2d1d4ebc"></script>
+<script src="shared/today.js?v=2d1d4ebc"></script>
+<script src="shared/dose.js?v=2d1d4ebc"></script>
+<script src="shared/grade.js?v=2d1d4ebc"></script>
+<script src="shared/chapter.js?v=2d1d4ebc"></script>
+<script src="shared/flow.js?v=2d1d4ebc"></script>
+<script src="shared/e1rm.js?v=2d1d4ebc"></script>
+<script src="shared/goals.js?v=2d1d4ebc"></script>
+<script src="shared/tasks.js?v=2d1d4ebc"></script>
+<script src="shared/quests.js?v=2d1d4ebc"></script>
+<script src="shared/measure.js?v=2d1d4ebc"></script>
+<script src="shared/chart.js?v=2d1d4ebc"></script>
+<script src="shared/muscles.js?v=2d1d4ebc"></script>
+<script src="shared/muscle-key.js?v=2d1d4ebc"></script>
+<script src="shared/element.js?v=2d1d4ebc"></script>
+<script src="shared/cal.js?v=2d1d4ebc"></script>
+<script src="shared/cards.js?v=2d1d4ebc"></script>
+<script src="shared/body.js?v=2d1d4ebc"></script>
+<script src="shared/mobile.js?v=2d1d4ebc"></script>
+<script src="shared/sound.js?v=2d1d4ebc"></script>
+<script src="shared/ui.js?v=2d1d4ebc"></script>
+<script src="shared/io.js?v=2d1d4ebc"></script>
+<script src="shared/icons.js?v=2d1d4ebc"></script>
 <!-- shared/import.js is fetched when "Bring in an old spreadsheet" is used
      (needImport), not on every open. -->
 <style>
@@ -814,6 +814,8 @@ html[data-mode=light] #grid{--late:color-mix(in srgb,var(--danger) 60%,var(--txt
 .lcb.done .tx,.lcb.cancelled .tx{text-decoration:line-through}
 .lcb .pr{flex:none;font-weight:var(--w-bold);color:inherit}
 .lch{display:none !important}
+/* the first thing that does not fit shows as many of its lines as do (logcal.cut) */
+.lcfit{display:-webkit-box !important;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n);overflow:hidden}
 /* too narrow for words: a dot a line, and the square opens its day */
 @container (max-width:38rem){
   .lcg{--slim:1}
@@ -5150,9 +5152,11 @@ const WIDGETS = {
     },
     /* the CSS decides (a container query on the card's own width) */
     slim: g => getComputedStyle(g.querySelector('.lcg')).getPropertyValue('--slim').trim() === '1',
-    /* A day shows whole lines only, and says how many did not fit. Every
-       square is measured before any is changed, so a redraw lays the page
-       out once and not thirty times. */
+    /* The first thing a square has no room for shows as many of its lines as
+       fit, ending in "…"; the ones after it are counted as "+N". It was left
+       out whole, so on his board 27 days of 35 read "+1" over an empty square
+       (Tom, 2026-12-31: "the widgets are sloppy"). Every square is measured
+       before any is changed, so a redraw lays the page out once. */
     cut(body) {
       const g = body.querySelector('.lcal');
       if (g) lcInks();
@@ -5173,12 +5177,44 @@ const WIDGETS = {
       if (NARROW()) return;
       g.querySelectorAll('.lch').forEach(e => e.classList.remove('lch'));
       g.querySelectorAll('.lcm').forEach(e => e.remove());
+      g.querySelectorAll('.lcfit').forEach(e => { e.classList.remove('lcfit'); e.style.removeProperty('--n'); });
+      let wks = [].slice.call(g.querySelectorAll('.lcwk:not(.dws)'));
+      wks.forEach(w => { w.style.flex = ''; });
+      /* too short a card for every week's dates: the weeks around today stay */
+      const least = g.querySelector('.lct').offsetHeight + 1, grid = g.querySelector('.lcg'), tall = grid.clientHeight - grid.firstChild.offsetHeight;
+      const tight = l => l.reduce((a, w) => a + Math.max(least, parseFloat(w.style.minHeight) || 0), 0) > tall + 1;
+      const mid = Math.max(0, wks.findIndex(w => w.querySelector('.lcd.now')));
+      while (wks.length > 1 && tight(wks)) {
+        const w = mid >= wks.length / 2 && !wks[0].querySelector('.lcd.now') ? wks[0] : wks[wks.length - 1].querySelector('.lcd.now') ? wks[0] : wks[wks.length - 1];
+        w.classList.add('lch'); wks = wks.filter(x => x !== w);
+      }
       if (WIDGETS.logcal.slim(g)) return;
+      /* Short of room, the weeks take turns, a line each, up to what each has
+         to say. Shrunk in proportion, one long day left the week under it no
+         line at all. */
+      const lh = parseFloat(getComputedStyle(g.querySelector('.lcs') || g).lineHeight) || 15, hs = wks.map(w => w.clientHeight);
+      const want = wks.map(w => Math.max.apply(0, [].slice.call(w.querySelectorAll('.lcd')).map(c => c.scrollHeight)) + 1);
+      if (want.some((v, i) => v > hs[i] + 2)) {
+        const base = wks.map(w => Math.max(w.querySelector('.lct').offsetHeight + 8, (parseFloat(w.style.minHeight) || 0) + 6)), got = base.slice();
+        let left = tall - base.reduce((a, b) => a + b, 0);
+        for (;;) {
+          let k = -1;
+          got.forEach((v, i) => { if (v < want[i] && (k < 0 || v - base[i] < got[k] - base[k])) k = i; });
+          if (k < 0 || left < lh) break;
+          got[k] += lh; left -= lh;
+        }
+        wks.forEach((w, i) => { w.style.flex = '1 1 ' + Math.floor(got[i]) + 'px'; });
+      }
       const todo = [].slice.call(g.querySelectorAll('.lcd.live')).map(c => {
         const b = c.getBoundingClientRect().bottom - 1;
-        return [c, [].slice.call(c.querySelectorAll('.lcb, .lcs, .lcrib')).filter(e => e.getBoundingClientRect().bottom > b)];
+        const over = [].slice.call(c.querySelectorAll('.lcb, .lcs, .lcrib')).filter(e => e.getBoundingClientRect().bottom > b);
+        const e = over[0], t = !e || e.matches('.lcrib') ? null : e.matches('.lcs:not(.lctr)') ? e : e.querySelector('.tx') || e.querySelector('span');
+        if (!t) return [c, over];
+        const q = t.getBoundingClientRect(), all = Math.round(t.clientHeight / parseFloat(getComputedStyle(t).lineHeight)) || 1;
+        return [c, over, t, Math.floor((b - (e.getBoundingClientRect().bottom - q.bottom) - q.top) / (q.height / all) + .05)];
       });
-      todo.forEach(([c, over]) => {
+      todo.forEach(([c, over, t, n]) => {
+        if (n > 0) { t.style.setProperty('--n', n); t.classList.add('lcfit'); over.shift(); }
         if (!over.length) return;
         over.forEach(e => e.classList.add('lch'));
         const m = el('span', 'lcm', '+' + over.length);
