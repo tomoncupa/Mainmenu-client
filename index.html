@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="e7ed7247">
+<html lang="en" data-built="a778aa79">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.199, 2027-01-02">
+<meta name="mb-version" content="1.0.201, 2027-01-02">
 <script>
 /* An app's home button, pressed in one of this page's own frames, opens
    this page inside the frame: a second home screen in a box, loading app
@@ -44,34 +44,34 @@ html.wmode #cardframes, html.wmode #over:empty { display: none; }
 <!-- The shared foundation. The home screen used to carry its own colours, its
      own dialog and its own toast; now it wears the same ones as every app, so
      a theme picked here is the theme everywhere. mobile.js before ui.js. -->
-<script src="shared/skins.js?v=e7ed7247"></script>
-<script src="shared/boot.js?v=e7ed7247"></script>
-<script src="shared/day.js?v=e7ed7247"></script>
-<script src="shared/records.js?v=e7ed7247"></script>
-<script src="shared/journal.js?v=e7ed7247"></script>
-<script src="shared/fit.js?v=e7ed7247"></script>
-<script src="shared/today.js?v=e7ed7247"></script>
-<script src="shared/dose.js?v=e7ed7247"></script>
-<script src="shared/grade.js?v=e7ed7247"></script>
-<script src="shared/chapter.js?v=e7ed7247"></script>
-<script src="shared/flow.js?v=e7ed7247"></script>
-<script src="shared/e1rm.js?v=e7ed7247"></script>
-<script src="shared/goals.js?v=e7ed7247"></script>
-<script src="shared/tasks.js?v=e7ed7247"></script>
-<script src="shared/quests.js?v=e7ed7247"></script>
-<script src="shared/measure.js?v=e7ed7247"></script>
-<script src="shared/chart.js?v=e7ed7247"></script>
-<script src="shared/muscles.js?v=e7ed7247"></script>
-<script src="shared/muscle-key.js?v=e7ed7247"></script>
-<script src="shared/element.js?v=e7ed7247"></script>
-<script src="shared/cal.js?v=e7ed7247"></script>
-<script src="shared/cards.js?v=e7ed7247"></script>
-<script src="shared/body.js?v=e7ed7247"></script>
-<script src="shared/mobile.js?v=e7ed7247"></script>
-<script src="shared/sound.js?v=e7ed7247"></script>
-<script src="shared/ui.js?v=e7ed7247"></script>
-<script src="shared/io.js?v=e7ed7247"></script>
-<script src="shared/icons.js?v=e7ed7247"></script>
+<script src="shared/skins.js?v=a778aa79"></script>
+<script src="shared/boot.js?v=a778aa79"></script>
+<script src="shared/day.js?v=a778aa79"></script>
+<script src="shared/records.js?v=a778aa79"></script>
+<script src="shared/journal.js?v=a778aa79"></script>
+<script src="shared/fit.js?v=a778aa79"></script>
+<script src="shared/today.js?v=a778aa79"></script>
+<script src="shared/dose.js?v=a778aa79"></script>
+<script src="shared/grade.js?v=a778aa79"></script>
+<script src="shared/chapter.js?v=a778aa79"></script>
+<script src="shared/flow.js?v=a778aa79"></script>
+<script src="shared/e1rm.js?v=a778aa79"></script>
+<script src="shared/goals.js?v=a778aa79"></script>
+<script src="shared/tasks.js?v=a778aa79"></script>
+<script src="shared/quests.js?v=a778aa79"></script>
+<script src="shared/measure.js?v=a778aa79"></script>
+<script src="shared/chart.js?v=a778aa79"></script>
+<script src="shared/muscles.js?v=a778aa79"></script>
+<script src="shared/muscle-key.js?v=a778aa79"></script>
+<script src="shared/element.js?v=a778aa79"></script>
+<script src="shared/cal.js?v=a778aa79"></script>
+<script src="shared/cards.js?v=a778aa79"></script>
+<script src="shared/body.js?v=a778aa79"></script>
+<script src="shared/mobile.js?v=a778aa79"></script>
+<script src="shared/sound.js?v=a778aa79"></script>
+<script src="shared/ui.js?v=a778aa79"></script>
+<script src="shared/io.js?v=a778aa79"></script>
+<script src="shared/icons.js?v=a778aa79"></script>
 <!-- shared/import.js is fetched when "Bring in an old spreadsheet" is used
      (needImport), not on every open. -->
 <style>
@@ -6968,13 +6968,37 @@ function resetBoard() {
 const HOST_SIZES = !!(window.chrome && chrome.webview && window.top === window);
 const APP_WINDOW = !HOST_SIZES && matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay)').matches;
 const WANT_W = { tab: 1280, std: 1920, uw: 3440, wide: 3840 }, WANT_H = { tab: 800, std: 1080, uw: 1440 };
-let sizedBy = '';
+/* A size made smaller to fit the screen never gets its board's width (3440
+   on a 3840 x 1080 screen is 2465), so its board stays picked until the
+   window is dragged to another width. */
+let sizedBy = '', sizedAt = 0, sizedT = 0;
+const SIZED_KEY = 'lifeos_board_sized';     /* `uw,2465`: kept over a restart, like the pick */
+const sizedKeep = s => { try { if (s) localStorage.setItem(SIZED_KEY, s); else localStorage.removeItem(SIZED_KEY); } catch (e) {} };
+const sizedDone = () => { clearTimeout(sizedT); sizedAt = 0; sizedKeep(''); sizedT = setTimeout(() => { if (!sizedBy) return; sizedAt = innerWidth; sizedKeep(sizedBy + ',' + sizedAt); }, 1000); };
+const sizedCheck = () => {
+  if (!sizedBy || !sizedAt || innerWidth === sizedAt) return;
+  const mine = sizedBy === boardPick;
+  sizedBy = ''; sizedAt = 0; sizedKeep('');
+  if (!mine) return;
+  boardPick = ''; try { localStorage.removeItem(PICK_KEY); } catch (e) {}
+  drawBoardBtn();
+  return true;
+};
+addEventListener('resize', sizedCheck);
+/* opened again: the window takes its old width a moment after the page starts */
+sizedT = setTimeout(() => {
+  let s = []; try { s = (localStorage.getItem(SIZED_KEY) || '').split(','); } catch (e) {}
+  if (sizedBy || !s[0]) return;
+  if (s[0] !== boardPick || !(+s[1] > 0)) { sizedKeep(''); return; }
+  sizedBy = s[0]; sizedAt = +s[1];
+  if (sizedCheck() && view === 'home') redrawHome();
+}, 1500);
 function sizeWindow(b) {
   if (HOST_SIZES) {
-    sizedBy = b;
+    sizedBy = b; sizedDone();
     try { chrome.webview.postMessage('mbsize:' + b + ':' + innerWidth); } catch (e) { sizedBy = ''; }
   } else if (APP_WINDOW) {
-    sizedBy = b;
+    sizedBy = b; sizedDone();
     try {
       /* the screen that board is for, whole, on the side the window is nearest */
       const L = screen.availLeft || 0, T = screen.availTop || 0, sw = screen.availWidth, sh = screen.availHeight;
@@ -6990,7 +7014,7 @@ function sizeWindow(b) {
 /* the window now has the board he asked it for: follow the window again */
 function letPickGo() {
   if (!sizedBy || sizedBy !== boardPick || autoBoard() !== boardPick) return;
-  sizedBy = ''; boardPick = '';
+  sizedBy = ''; sizedAt = 0; clearTimeout(sizedT); sizedKeep(''); boardPick = '';
   try { localStorage.removeItem(PICK_KEY); } catch (e) {}
   drawBoardBtn();
 }
