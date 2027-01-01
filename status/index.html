@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-built="a2d871e0">
+<html lang="en" data-built="c97ff276">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="mb-version" content="1.0.157, 2027-01-01">
+<meta name="mb-version" content="1.0.158, 2027-01-01">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
-<script src="../shared/skins.js?v=a2d871e0"></script>
-<script src="../shared/day.js?v=a2d871e0"></script>
+<script src="../shared/skins.js?v=c97ff276"></script>
+<script src="../shared/day.js?v=c97ff276"></script>
 <!-- What an open reads: only the types this app shows (records.js, A PAGE'S
      OWN LIST). Another app's rows never slow this one down. A type STATUS or a
      shared file here starts reading goes on this list; _review.html fails
@@ -28,28 +28,28 @@ window.MB_READS = ['setting', 'field', 'ev', 'day', 'food', 'meal', 'spend', 'ac
   'flow', 'fbox', 'farrow', 'fwalk', 'phone', 'pplace', 'papp', 'conflict', 'routine'];
 window.MB_LATER = ['take', 'plan', 'shift'];
 </script>
-<script src="../shared/records.js?v=a2d871e0"></script>
-<script src="../shared/journal.js?v=a2d871e0"></script>
-<script src="../shared/fit.js?v=a2d871e0"></script>
-<script src="../shared/todoist.js?v=a2d871e0"></script>
-<script src="../shared/tasks.js?v=a2d871e0"></script>
-<script src="../shared/dose.js?v=a2d871e0"></script>
-<script src="../shared/grade.js?v=a2d871e0"></script>
-<script src="../shared/chapter.js?v=a2d871e0"></script>
-<script src="../shared/flow.js?v=a2d871e0"></script>
-<script src="../shared/strip.js?v=a2d871e0"></script>
-<script src="../shared/check.js?v=a2d871e0"></script>
-<script src="../shared/food.js?v=a2d871e0"></script>
-<script src="../shared/status.js?v=a2d871e0"></script>
-<script src="../shared/chart.js?v=a2d871e0"></script>
-<script src="../shared/mobile.js?v=a2d871e0"></script>
-<script src="../shared/sound.js?v=a2d871e0"></script>
-<script src="../shared/ui.js?v=a2d871e0"></script>
-<script src="../shared/io.js?v=a2d871e0"></script>
-<script src="../shared/nutrients.js?v=a2d871e0"></script>
-<script src="../shared/icons.js?v=a2d871e0"></script>
-<script src="../shared/health.js?v=a2d871e0"></script>
-<script src="../shared/notice.js?v=a2d871e0"></script>
+<script src="../shared/records.js?v=c97ff276"></script>
+<script src="../shared/journal.js?v=c97ff276"></script>
+<script src="../shared/fit.js?v=c97ff276"></script>
+<script src="../shared/todoist.js?v=c97ff276"></script>
+<script src="../shared/tasks.js?v=c97ff276"></script>
+<script src="../shared/dose.js?v=c97ff276"></script>
+<script src="../shared/grade.js?v=c97ff276"></script>
+<script src="../shared/chapter.js?v=c97ff276"></script>
+<script src="../shared/flow.js?v=c97ff276"></script>
+<script src="../shared/strip.js?v=c97ff276"></script>
+<script src="../shared/check.js?v=c97ff276"></script>
+<script src="../shared/food.js?v=c97ff276"></script>
+<script src="../shared/status.js?v=c97ff276"></script>
+<script src="../shared/chart.js?v=c97ff276"></script>
+<script src="../shared/mobile.js?v=c97ff276"></script>
+<script src="../shared/sound.js?v=c97ff276"></script>
+<script src="../shared/ui.js?v=c97ff276"></script>
+<script src="../shared/io.js?v=c97ff276"></script>
+<script src="../shared/nutrients.js?v=c97ff276"></script>
+<script src="../shared/icons.js?v=c97ff276"></script>
+<script src="../shared/health.js?v=c97ff276"></script>
+<script src="../shared/notice.js?v=c97ff276"></script>
 
 <style>
 /* ── the system, decided once ──────────────────────────────────────────
@@ -7899,7 +7899,7 @@ let checkMorn = [];
 const deskMorning = () => DESK ? Check.morning(DK.span) : [];
 /* the phone's first check of the day asks only the day's type; the rest of a
    morning is the desk's, and answering here never closes it there */
-const newDay = () => DESK && checkMorn.length > 0;
+const newDay = () => DESK && Check.isNew(checkMorn);
 let checkDoing = '';     /* "what are you doing now", as typed */
 /* Tom, 2026-11-16: "sometimes I'm gonna input my weight on my phone before I
    even sit down, and I'd like for the weight on PC to not come up anymore".
