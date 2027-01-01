@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="925f1c7f">
+<html lang="en" data-built="ee179c0b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.198, 2027-01-01">
+<meta name="mb-version" content="1.0.199, 2027-01-02">
 <script>
 /* An app's home button, pressed in one of this page's own frames, opens
    this page inside the frame: a second home screen in a box, loading app
@@ -44,34 +44,34 @@ html.wmode #cardframes, html.wmode #over:empty { display: none; }
 <!-- The shared foundation. The home screen used to carry its own colours, its
      own dialog and its own toast; now it wears the same ones as every app, so
      a theme picked here is the theme everywhere. mobile.js before ui.js. -->
-<script src="shared/skins.js?v=925f1c7f"></script>
-<script src="shared/boot.js?v=925f1c7f"></script>
-<script src="shared/day.js?v=925f1c7f"></script>
-<script src="shared/records.js?v=925f1c7f"></script>
-<script src="shared/journal.js?v=925f1c7f"></script>
-<script src="shared/fit.js?v=925f1c7f"></script>
-<script src="shared/today.js?v=925f1c7f"></script>
-<script src="shared/dose.js?v=925f1c7f"></script>
-<script src="shared/grade.js?v=925f1c7f"></script>
-<script src="shared/chapter.js?v=925f1c7f"></script>
-<script src="shared/flow.js?v=925f1c7f"></script>
-<script src="shared/e1rm.js?v=925f1c7f"></script>
-<script src="shared/goals.js?v=925f1c7f"></script>
-<script src="shared/tasks.js?v=925f1c7f"></script>
-<script src="shared/quests.js?v=925f1c7f"></script>
-<script src="shared/measure.js?v=925f1c7f"></script>
-<script src="shared/chart.js?v=925f1c7f"></script>
-<script src="shared/muscles.js?v=925f1c7f"></script>
-<script src="shared/muscle-key.js?v=925f1c7f"></script>
-<script src="shared/element.js?v=925f1c7f"></script>
-<script src="shared/cal.js?v=925f1c7f"></script>
-<script src="shared/cards.js?v=925f1c7f"></script>
-<script src="shared/body.js?v=925f1c7f"></script>
-<script src="shared/mobile.js?v=925f1c7f"></script>
-<script src="shared/sound.js?v=925f1c7f"></script>
-<script src="shared/ui.js?v=925f1c7f"></script>
-<script src="shared/io.js?v=925f1c7f"></script>
-<script src="shared/icons.js?v=925f1c7f"></script>
+<script src="shared/skins.js?v=ee179c0b"></script>
+<script src="shared/boot.js?v=ee179c0b"></script>
+<script src="shared/day.js?v=ee179c0b"></script>
+<script src="shared/records.js?v=ee179c0b"></script>
+<script src="shared/journal.js?v=ee179c0b"></script>
+<script src="shared/fit.js?v=ee179c0b"></script>
+<script src="shared/today.js?v=ee179c0b"></script>
+<script src="shared/dose.js?v=ee179c0b"></script>
+<script src="shared/grade.js?v=ee179c0b"></script>
+<script src="shared/chapter.js?v=ee179c0b"></script>
+<script src="shared/flow.js?v=ee179c0b"></script>
+<script src="shared/e1rm.js?v=ee179c0b"></script>
+<script src="shared/goals.js?v=ee179c0b"></script>
+<script src="shared/tasks.js?v=ee179c0b"></script>
+<script src="shared/quests.js?v=ee179c0b"></script>
+<script src="shared/measure.js?v=ee179c0b"></script>
+<script src="shared/chart.js?v=ee179c0b"></script>
+<script src="shared/muscles.js?v=ee179c0b"></script>
+<script src="shared/muscle-key.js?v=ee179c0b"></script>
+<script src="shared/element.js?v=ee179c0b"></script>
+<script src="shared/cal.js?v=ee179c0b"></script>
+<script src="shared/cards.js?v=ee179c0b"></script>
+<script src="shared/body.js?v=ee179c0b"></script>
+<script src="shared/mobile.js?v=ee179c0b"></script>
+<script src="shared/sound.js?v=ee179c0b"></script>
+<script src="shared/ui.js?v=ee179c0b"></script>
+<script src="shared/io.js?v=ee179c0b"></script>
+<script src="shared/icons.js?v=ee179c0b"></script>
 <!-- shared/import.js is fetched when "Bring in an old spreadsheet" is used
      (needImport), not on every open. -->
 <style>
@@ -6978,7 +6978,9 @@ function sizeWindow(b) {
     try {
       /* the screen that board is for, whole, on the side the window is nearest */
       const L = screen.availLeft || 0, T = screen.availTop || 0, sw = screen.availWidth, sh = screen.availHeight;
-      const w = Math.min(WANT_W[b], sw), h = w === sw ? sh : Math.min(WANT_H[b] || sh, sh);
+      /* too big for this screen: smaller, in the same shape; Wide has none and fills */
+      const f = WANT_H[b] ? Math.min(1, sw / WANT_W[b], sh / WANT_H[b]) : 0;
+      const w = f ? Math.round(WANT_W[b] * f) : sw, h = f ? Math.round(WANT_H[b] * f) : sh;
       const right = L + sw - screenX - outerWidth < screenX - L;
       moveTo(Math.max(L, Math.min(right ? screenX + outerWidth - w : screenX, L + sw - w)), Math.max(T, Math.min(screenY, T + sh - h)));
       resizeTo(w, h);
