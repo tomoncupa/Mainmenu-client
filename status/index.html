@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-built="04ab82f5">
+<html lang="en" data-built="8395da28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="mb-version" content="1.0.159, 2027-01-02">
+<meta name="mb-version" content="1.0.160, 2027-01-02">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 
-<script src="../shared/skins.js?v=04ab82f5"></script>
-<script src="../shared/day.js?v=04ab82f5"></script>
+<script src="../shared/skins.js?v=8395da28"></script>
+<script src="../shared/day.js?v=8395da28"></script>
 <!-- What an open reads: only the types this app shows (records.js, A PAGE'S
      OWN LIST). Another app's rows never slow this one down. A type STATUS or a
      shared file here starts reading goes on this list; _review.html fails
@@ -28,28 +28,28 @@ window.MB_READS = ['setting', 'field', 'ev', 'day', 'food', 'meal', 'spend', 'ac
   'flow', 'fbox', 'farrow', 'fwalk', 'phone', 'pplace', 'papp', 'conflict', 'routine'];
 window.MB_LATER = ['take', 'plan', 'shift'];
 </script>
-<script src="../shared/records.js?v=04ab82f5"></script>
-<script src="../shared/journal.js?v=04ab82f5"></script>
-<script src="../shared/fit.js?v=04ab82f5"></script>
-<script src="../shared/todoist.js?v=04ab82f5"></script>
-<script src="../shared/tasks.js?v=04ab82f5"></script>
-<script src="../shared/dose.js?v=04ab82f5"></script>
-<script src="../shared/grade.js?v=04ab82f5"></script>
-<script src="../shared/chapter.js?v=04ab82f5"></script>
-<script src="../shared/flow.js?v=04ab82f5"></script>
-<script src="../shared/strip.js?v=04ab82f5"></script>
-<script src="../shared/check.js?v=04ab82f5"></script>
-<script src="../shared/food.js?v=04ab82f5"></script>
-<script src="../shared/status.js?v=04ab82f5"></script>
-<script src="../shared/chart.js?v=04ab82f5"></script>
-<script src="../shared/mobile.js?v=04ab82f5"></script>
-<script src="../shared/sound.js?v=04ab82f5"></script>
-<script src="../shared/ui.js?v=04ab82f5"></script>
-<script src="../shared/io.js?v=04ab82f5"></script>
-<script src="../shared/nutrients.js?v=04ab82f5"></script>
-<script src="../shared/icons.js?v=04ab82f5"></script>
-<script src="../shared/health.js?v=04ab82f5"></script>
-<script src="../shared/notice.js?v=04ab82f5"></script>
+<script src="../shared/records.js?v=8395da28"></script>
+<script src="../shared/journal.js?v=8395da28"></script>
+<script src="../shared/fit.js?v=8395da28"></script>
+<script src="../shared/todoist.js?v=8395da28"></script>
+<script src="../shared/tasks.js?v=8395da28"></script>
+<script src="../shared/dose.js?v=8395da28"></script>
+<script src="../shared/grade.js?v=8395da28"></script>
+<script src="../shared/chapter.js?v=8395da28"></script>
+<script src="../shared/flow.js?v=8395da28"></script>
+<script src="../shared/strip.js?v=8395da28"></script>
+<script src="../shared/check.js?v=8395da28"></script>
+<script src="../shared/food.js?v=8395da28"></script>
+<script src="../shared/status.js?v=8395da28"></script>
+<script src="../shared/chart.js?v=8395da28"></script>
+<script src="../shared/mobile.js?v=8395da28"></script>
+<script src="../shared/sound.js?v=8395da28"></script>
+<script src="../shared/ui.js?v=8395da28"></script>
+<script src="../shared/io.js?v=8395da28"></script>
+<script src="../shared/nutrients.js?v=8395da28"></script>
+<script src="../shared/icons.js?v=8395da28"></script>
+<script src="../shared/health.js?v=8395da28"></script>
+<script src="../shared/notice.js?v=8395da28"></script>
 
 <style>
 /* ── the system, decided once ──────────────────────────────────────────
@@ -3829,7 +3829,8 @@ function drawJournal(m) {
   const d = vd();
   /* Tom, 2026-11-22: "Let me set whether I want tasks to be shown in the
      status bullet island". Settings, BULLETS, Tasks. Off hides todos here
-     and their add button; the rows are untouched and QUESTS still has them. */
+     and their add button; the rows are untouched and QUESTS still has them.
+     One made in STATUS always shows (Tom, 2027-01-02, Journal.madeInStatus). */
   const J = StatusBook.journal(d), tasksOn = J.tasks, list = J.all;
 
   /* No prose in this card at all. The four buttons sit on the heading line and
@@ -8501,7 +8502,7 @@ function drawBulletsTab(pane) {
     'To dos on the main screen’s Journal card, with their add button',
     S.get('bulletTasks', 1) !== 0, v => { S.set('bulletTasks', v ? 1 : 0); again(); draw(); }));
   if (S.get('bulletTasks', 1) === 0)
-    pane.appendChild(el('div', 'note', 'Off: the Journal card shows no to dos. They are kept, and QUESTS still shows them.'));
+    pane.appendChild(el('div', 'note', 'Off: only to dos made in STATUS show. The rest are kept, and QUESTS still shows them.'));
 
   pane.appendChild(el('label', 'fl', 'Money'));
   pane.appendChild(toggleRow('"Paid 250 - lunch" logs spending',
