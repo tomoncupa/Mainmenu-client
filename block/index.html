@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="989d725e">
+<html lang="en" data-built="04ab82f5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.58, 2027-01-02">
+<meta name="mb-version" content="1.0.59, 2027-01-02">
 <title>BLOCK — routine scheduler</title>
 <link rel="icon" href="icon-192.png">
 <!-- No font link. skins.js fetches the face the chosen theme asks for and
@@ -540,6 +540,7 @@ button.moc:hover{border-color:var(--good)}
 .sumcards{display:flex;gap:10px;flex-wrap:wrap}
 .freshrow{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;
   margin-top:var(--s-4)}
+.freshrow input{width:auto;flex:0 0 auto}
 .freshlab{color:var(--text-muted);font-size:var(--f-1);letter-spacing:.06em;text-transform:uppercase}
 .freshnote{color:var(--text-muted);font-size:var(--f-1)}
 .sumcard{
@@ -1040,11 +1041,11 @@ footer .sp{flex:1}
 <!-- The touch layer. One line, and this app gets safe areas, real tap
      targets, no zoom-on-focus, contained overscroll, keyboard handling
      and the back gesture closing what is open. -->
-<script src="../shared/skins.js?v=989d725e"></script>
-<script src="../shared/icons.js?v=989d725e"></script>
-<script src="../shared/mobile.js?v=989d725e"></script>
-<script src="../shared/sound.js?v=989d725e"></script>
-<script src="../shared/ui.js?v=989d725e"></script>
+<script src="../shared/skins.js?v=04ab82f5"></script>
+<script src="../shared/icons.js?v=04ab82f5"></script>
+<script src="../shared/mobile.js?v=04ab82f5"></script>
+<script src="../shared/sound.js?v=04ab82f5"></script>
+<script src="../shared/ui.js?v=04ab82f5"></script>
 <link href="../shared/fonts/fonts.css" rel="stylesheet">
 </head>
 <body>
@@ -1146,7 +1147,7 @@ footer .sp{flex:1}
 <div id="toast"></div>
 <div id="tip"></div>
 
-<script src="../shared/day.js?v=989d725e"></script>
+<script src="../shared/day.js?v=04ab82f5"></script>
 <script>
 /* The system's theme (Skins.choose), and Block where none was ever chosen. */
 Skins.load('../shared/skins.json').then(() => {
@@ -1159,16 +1160,16 @@ Skins.load('../shared/skins.json').then(() => {
    different paths rather than a different colour. */
 if (window.Icons) Icons.paint();
 </script>
-<script src="../shared/records.js?v=989d725e"></script>
-<script src="../shared/io.js?v=989d725e"></script>
-<script src="../shared/chapter.js?v=989d725e"></script>
-<script src="../shared/journal.js?v=989d725e"></script>
-<script src="../shared/fit.js?v=989d725e"></script>
-<script src="../shared/grade.js?v=989d725e"></script>
-<script src="../shared/flow.js?v=989d725e"></script>
-<script src="../shared/goals.js?v=989d725e"></script>
-<script src="../shared/tasks.js?v=989d725e"></script>
-<script src="../shared/block.js?v=989d725e"></script>
+<script src="../shared/records.js?v=04ab82f5"></script>
+<script src="../shared/io.js?v=04ab82f5"></script>
+<script src="../shared/chapter.js?v=04ab82f5"></script>
+<script src="../shared/journal.js?v=04ab82f5"></script>
+<script src="../shared/fit.js?v=04ab82f5"></script>
+<script src="../shared/grade.js?v=04ab82f5"></script>
+<script src="../shared/flow.js?v=04ab82f5"></script>
+<script src="../shared/goals.js?v=04ab82f5"></script>
+<script src="../shared/tasks.js?v=04ab82f5"></script>
+<script src="../shared/block.js?v=04ab82f5"></script>
 <script>
 /* ══════════════════════════ LIFEOS KERNEL v2 ══════════════════════════
    Identical in every app that shares data — edit the copy in index.html and
@@ -3840,13 +3841,13 @@ function fEmpty(p) {
   const e = el('div', 'fempty');
   e.appendChild(el('p', '', 'No flows.'));
   const a = el('button', 'btn acc', 'Start with the sample day');
-  a.dataset.tip = 'Starts by asking how you woke up, then good and bad mornings, down time, the night routine and bed. Built from your 2020 chart. Change any of it.';
+  a.dataset.tip = 'Starts by asking how you woke up, then good and bad mornings, down time, the night routine and bed. Change any of it.';
   a.onclick = () => BlockBook.flMake('day');
-  const c = el('button', 'btn', 'Your 2020 chart as drawn');
-  c.onclick = () => BlockBook.flMake('2020');
+
+
   const b = el('button', 'btn', 'New empty flow');
   b.onclick = () => BlockBook.flNew();
-  e.appendChild(fRow('div', a, c, b));
+  e.appendChild(fRow('div', a, b));
   p.appendChild(e);
 }
 
@@ -3996,7 +3997,7 @@ function renderSum() {
   const fresh = el('div', 'freshrow');
   fresh.appendChild(el('span', 'freshlab', 'Counting since'));
   const fd = document.createElement('input');
-  fd.type = 'date'; fd.value = m.since; fd.max = m.max;
+  fd.type = 'date'; fd.className = 'mb-input'; fd.value = m.since; fd.max = m.max;
   fd.dataset.tip = 'Days before this stay logged and stay on the chart. They stop counting toward the streak, and the notes below stop being about them.';
   fd.onchange = () => BlockBook.countFrom(fd.value);
   fresh.appendChild(fd);

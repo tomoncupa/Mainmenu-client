@@ -342,7 +342,7 @@
     if (v) marks[ws] = { v: v, t: Date.now() }; else delete marks[ws];
     g.Rec.patch('aim', null, key, { marks: marks });
   }
-  const SRC_NAME = { '': 'Tasks', train: 'Training sessions', lift: 'A lift', ev: 'A measure', tick: 'A habit', money: 'Money', pro: 'Work numbers' };
+  const SRC_NAME = { '': 'Tasks', train: 'Training sessions', lift: 'A lift', ev: 'A measure', tick: 'A habit', money: 'Money' };
   const MONEY_OF = { pot: 'A savings pot', income: 'Income this month' };
   const PRO_OF = { members: 'Skool members', posts: 'Posts a week', revenue: 'Revenue this month' };
 

@@ -2074,7 +2074,7 @@ function mealMarks(x) {
     }
   }
   if (x.src === 'journal') put('journal');
-  if (x.gs === 'wait') put(x.shot ? 'guessing from the photo' : 'guessing', 1);
+  if (x.gs === 'wait') put('no numbers yet', 1);
   else if (x.gs === 'claude') put('guess ' + Math.round(num(x.lo, 0)) + ' to ' + Math.round(num(x.hi, 0)) + ' kcal' + (x.gserve ? ', ' + x.gserve : ''), 1);
   else if (errTag(x.err)) put(errTag(x.err));
   if (x.acct) put(x.acct);

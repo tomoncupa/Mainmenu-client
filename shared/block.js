@@ -3453,7 +3453,7 @@ function flMenu() {
   return g.Flow.list().map(o => ({ label: o.name, check: o.id === FV.fid, fn: () => flOpen(o.id) })).concat({ sep: 1 },
     { label: 'New flow', fn: flNew },
     { label: 'Add the sample day', fn: () => flMake('day') },
-    { label: 'Add your 2020 chart', fn: () => flMake('2020') },
+
     { label: 'Rename this flow', fn: () => ui.ask('Rename the flow', f.name, n => { if (n && n.trim()) g.Flow.patchFlow(f.id, { name: n.trim() }); flDraw(); }) },
     { label: 'Delete this flow', fn: () => flDelFlow(f) });
 }

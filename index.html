@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-built="989d725e">
+<html lang="en" data-built="04ab82f5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="mb-version" content="1.0.201, 2027-01-02">
+<meta name="mb-version" content="1.0.202, 2027-01-02">
 <script>
 /* An app's home button, pressed in one of this page's own frames, opens
    this page inside the frame: a second home screen in a box, loading app
@@ -44,34 +44,34 @@ html.wmode #cardframes, html.wmode #over:empty { display: none; }
 <!-- The shared foundation. The home screen used to carry its own colours, its
      own dialog and its own toast; now it wears the same ones as every app, so
      a theme picked here is the theme everywhere. mobile.js before ui.js. -->
-<script src="shared/skins.js?v=989d725e"></script>
-<script src="shared/boot.js?v=989d725e"></script>
-<script src="shared/day.js?v=989d725e"></script>
-<script src="shared/records.js?v=989d725e"></script>
-<script src="shared/journal.js?v=989d725e"></script>
-<script src="shared/fit.js?v=989d725e"></script>
-<script src="shared/today.js?v=989d725e"></script>
-<script src="shared/dose.js?v=989d725e"></script>
-<script src="shared/grade.js?v=989d725e"></script>
-<script src="shared/chapter.js?v=989d725e"></script>
-<script src="shared/flow.js?v=989d725e"></script>
-<script src="shared/e1rm.js?v=989d725e"></script>
-<script src="shared/goals.js?v=989d725e"></script>
-<script src="shared/tasks.js?v=989d725e"></script>
-<script src="shared/quests.js?v=989d725e"></script>
-<script src="shared/measure.js?v=989d725e"></script>
-<script src="shared/chart.js?v=989d725e"></script>
-<script src="shared/muscles.js?v=989d725e"></script>
-<script src="shared/muscle-key.js?v=989d725e"></script>
-<script src="shared/element.js?v=989d725e"></script>
-<script src="shared/cal.js?v=989d725e"></script>
-<script src="shared/cards.js?v=989d725e"></script>
-<script src="shared/body.js?v=989d725e"></script>
-<script src="shared/mobile.js?v=989d725e"></script>
-<script src="shared/sound.js?v=989d725e"></script>
-<script src="shared/ui.js?v=989d725e"></script>
-<script src="shared/io.js?v=989d725e"></script>
-<script src="shared/icons.js?v=989d725e"></script>
+<script src="shared/skins.js?v=04ab82f5"></script>
+<script src="shared/boot.js?v=04ab82f5"></script>
+<script src="shared/day.js?v=04ab82f5"></script>
+<script src="shared/records.js?v=04ab82f5"></script>
+<script src="shared/journal.js?v=04ab82f5"></script>
+<script src="shared/fit.js?v=04ab82f5"></script>
+<script src="shared/today.js?v=04ab82f5"></script>
+<script src="shared/dose.js?v=04ab82f5"></script>
+<script src="shared/grade.js?v=04ab82f5"></script>
+<script src="shared/chapter.js?v=04ab82f5"></script>
+<script src="shared/flow.js?v=04ab82f5"></script>
+<script src="shared/e1rm.js?v=04ab82f5"></script>
+<script src="shared/goals.js?v=04ab82f5"></script>
+<script src="shared/tasks.js?v=04ab82f5"></script>
+<script src="shared/quests.js?v=04ab82f5"></script>
+<script src="shared/measure.js?v=04ab82f5"></script>
+<script src="shared/chart.js?v=04ab82f5"></script>
+<script src="shared/muscles.js?v=04ab82f5"></script>
+<script src="shared/muscle-key.js?v=04ab82f5"></script>
+<script src="shared/element.js?v=04ab82f5"></script>
+<script src="shared/cal.js?v=04ab82f5"></script>
+<script src="shared/cards.js?v=04ab82f5"></script>
+<script src="shared/body.js?v=04ab82f5"></script>
+<script src="shared/mobile.js?v=04ab82f5"></script>
+<script src="shared/sound.js?v=04ab82f5"></script>
+<script src="shared/ui.js?v=04ab82f5"></script>
+<script src="shared/io.js?v=04ab82f5"></script>
+<script src="shared/icons.js?v=04ab82f5"></script>
 <!-- shared/import.js is fetched when "Bring in an old spreadsheet" is used
      (needImport), not on every open. -->
 <style>
@@ -4943,10 +4943,10 @@ const WIDGETS = {
     draw(body) {
       const D = WIDGETS.dayplan, day = LifeOS.day();
       D.seed(day);
-      const g = Grade.day(day), k = g.letter || 'F', r = Grade.RANKS.find(x => x.k === k);
+      const g = Grade.day(day), k = g.letter || '–', r = Grade.RANKS.find(x => x.k === k);
       const top = el('div', 'dptop');
       const ring = el('div', 'dpletter', esc(k));
-      ring.style.setProperty('--rc', 'var(--rank-' + k + ')');
+      ring.style.setProperty('--rc', g.letter ? 'var(--rank-' + k + ')' : 'var(--text-muted)');
       top.appendChild(ring);
       top.appendChild(el('div', 'dpsay', esc(r ? r.say : '') + (g.pct != null ? '<small>' + g.pct + '%</small>' : '')));
       top.style.cursor = 'pointer';
